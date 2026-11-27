@@ -151,6 +151,11 @@
   .leg:last-child{border-bottom:0}
   .leg .m{flex:none;width:22px;text-align:center}
   .leg small{display:block;color:var(--muted);font-size:13px}
+
+  /* Weather */
+  .wx{flex:none;font-size:13px;color:var(--navy);background:#f6f1e7;border-radius:999px;padding:3px 9px;white-space:nowrap;font-variant-numeric:tabular-nums}
+  .wxrow{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px dashed var(--line);font-size:14px}
+  .wxrow:last-child{border-bottom:0}
 </style>
 </head>
 <body class="landing">
@@ -166,14 +171,14 @@
   </div>
   <div class="names">Chari · Sherwin · Artaj · Heaven · Isaiah</div>
   <div class="count lcount" id="count2"></div>
-  <div class="hl"><span>Osaka</span><span>Kyoto</span><span>USJ</span><span>Kobe beef</span><span>Arima onsen</span><span>Dec 10–18</span></div>
+  <div class="hl"><span>Osaka</span><span>Kyoto</span><span>USJ</span><span>Kobe beef</span><span>Nara deer</span><span>Dec 10–18</span></div>
   <button class="go" id="enter">Open our trip</button>
 </section>
 
 <header>
   <div class="snow" id="snow"></div>
   <h1>Kansai Crew <span>'26</span></h1>
-  <div class="sub">Osaka · Kyoto · Kobe · Arima — Dec 10–18</div>
+  <div class="sub">Osaka · Kyoto · Kobe · Nara — Dec 10–18</div>
   <div class="count" id="count"></div>
 </header>
 
@@ -186,10 +191,24 @@
     <div class="card">
       <h3>Where we sleep</h3>
       <table class="mini" style="margin-top:6px">
-        <tr><td>Dec 10–15</td><td>MIMARU Osaka Namba Station · 4-min walk from Nankai Namba</td></tr>
-        <tr><td>Dec 15–17</td><td>Taketoritei Maruyama, Arima Onsen · private baths</td></tr>
-        <tr><td>Dec 17–18</td><td>MIMARU Osaka Namba Station again</td></tr>
+        <tr><td>Dec 10–18</td><td>MIMARU Osaka Namba Station, every night · Two-Bedroom Family Suite · 3-6-24 Nipponbashi · <a href="https://www.google.com/maps/search/?api=1&query=MIMARU%20Osaka%20Namba%20Station" target="_blank" rel="noopener">Map</a></td></tr>
       </table>
+      <div class="muted" style="margin-top:6px">One base for the whole trip: day trips to Kyoto, Kobe and Nara start and end at the same door.</div>
+    </div>
+
+    <div class="card">
+      <h3>Airport pickup · Fri Dec 11</h3>
+      <table class="mini" style="margin-top:6px">
+        <tr><td>07:50</td><td>Driver waits at the KIX Terminal 1 arrivals exit with a sign: <b>Charisma/DELA CRUZ 8310</b></td></tr>
+        <tr><td>Car</td><td>Premium 6-seater to MIMARU (Trip.com). Driver details arrive by 05:50 that morning in the Trip.com app.</td></tr>
+        <tr><td>Help</td><td>Trip.com app chat, or the provider at +86 165 3910 0000</td></tr>
+      </table>
+    </div>
+
+    <div class="card">
+      <h3>Weather</h3>
+      <div class="muted">December averages: Osaka 12° / 5°C, Kyoto 11° / 3°C. Mostly dry and crisp; evenings in Arashiyama and Nara feel colder. Live forecasts appear on each day below once they're within 16 days.</div>
+      <div id="wxNow" style="margin-top:8px"></div>
     </div>
 
     <details class="card">
@@ -213,7 +232,7 @@
 
   <!-- PACK -->
   <section class="tab" id="t-pack">
-    <h2>Packing</h2>
+    <h2>Prep &amp; pack</h2>
     <div class="chips" id="packWho"></div>
     <div class="card">
       <div class="muted" id="packStat"></div>
@@ -294,7 +313,7 @@
 <nav id="nav">
   <button data-t="plan" class="on"><span class="i">🗓</span>Plan</button>
   <button data-t="book"><span class="i">🎫</span>Bookings</button>
-  <button data-t="pack"><span class="i">🧳</span>Pack</button>
+  <button data-t="pack"><span class="i">🧳</span>Prep</button>
   <button data-t="spend"><span class="i">💴</span>Spend</button>
   <button data-t="eat"><span class="i">🍜</span>Eat</button>
   <button data-t="apps"><span class="i">📱</span>Apps</button>
@@ -427,67 +446,74 @@ const PEOPLE = ['Chari','Sherwin','Artaj','Heaven','Isaiah'];
 const M = q => 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(q);
 
 const DAYS = [
- {d:'2026-12-10', dow:'Thu', title:'Night departure', go:[['🚐','Home → NAIA Terminal 3','Book a 7-seater van or Grab for 5 people + bags']], items:[
+ {d:'2026-12-10', dow:'Thu', city:'Osaka', title:'Night departure', go:[['🚐','Home → NAIA Terminal 3','Book a 7-seater van or Grab for 5 people + bags']], items:[
   ['22:30','Leave home for NAIA Terminal 3'],
   ['23:40','At the Jetstar counter (no online check-in). Dual citizens: PH passport at immigration, US passport at check-in. Isaiah: US passport + ECC + birth certificate.'] ]},
- {d:'2026-12-11', dow:'Fri', title:'Land, sleep, Dotonbori', go:[['🚆','KIX → Nankai Namba · Rapi:t','~38 min · ~¥1,490 adult, ¥710 child · reserved seats, every ~30 min · buy online or at the Nankai counter'],['🚶','Nankai Namba → MIMARU','4-min walk'],['🚶','MIMARU → Dotonbori','~10-min walk']], items:[
+ {d:'2026-12-11', dow:'Fri', city:'Osaka', title:'Land, sleep, Dotonbori', go:[['🚐','KIX T1 → MIMARU · Trip.com private van','Pickup 07:50 at the arrivals exit · look for the sign "Charisma/DELA CRUZ 8310" · ~50 min'],['🚶','MIMARU → Dotonbori','~10-min walk']], items:[
   ['02:40','GK82 departs Manila'],
-  ['07:20','Land at Kansai Airport (KIX) T1'],
-  ['08:30','Nankai Rapi:t to Namba (~40 min)', 'Nankai Namba Station'],
-  ['09:30','4-min walk to MIMARU. Sleep until lunch.', 'MIMARU Osaka Namba Station'],
+  ['07:20','Land at Kansai Airport (KIX) T1. Immigration, bags, then out to arrivals.'],
+  ['07:50','Meet the driver at the arrivals exit (sign: Charisma/DELA CRUZ 8310)'],
+  ['09:00','Check in at MIMARU — the room is ours from the night before. Sleep until lunch.', 'MIMARU Osaka Namba Station'],
   ['16:00','Takoyaki and okonomiyaki in Dotonbori', 'Dotonbori Osaka'],
   ['19:00','Konbini run, early night'] ]},
- {d:'2026-12-12', dow:'Sat', title:'Umeda play & stationery', go:[['🚇','Namba → Umeda · Midosuji Line (red)','~4 min · ~¥240 · tap your IC card'],['🚶','Within Umeda','All walking: Daimaru, Loft, Hands are close together'],['🚇','Back to Namba','Same Midosuji Line']], items:[
+ {d:'2026-12-12', dow:'Sat', city:'Osaka', title:'Umeda play & stationery', go:[['🚇','Namba → Umeda · Midosuji Line (red)','~4 min · ~¥240 · tap your IC card'],['🚶','Within Umeda','All walking: Daimaru, Loft, Hands are close together'],['🚇','Back to Namba','Same Midosuji Line']], items:[
   ['10:00','Nintendo Osaka', 'Nintendo Osaka Daimaru Umeda'],
   ['11:30','Loft and Hands for stationery', 'Loft Umeda'],
   ['13:00','Ramen lunch'],
   ['14:30','Ghibli shop, then rest at the hotel', 'Donguri Republic Umeda'],
   ['18:30','Conveyor-belt sushi dinner'],
   ['','Option: Takarazuka Revue matinee (Chari)'] ]},
- {d:'2026-12-13', dow:'Sun', title:'Kyoto day trip', go:[['🚇','Namba → Umeda · Midosuji Line','~4 min'],['🚆','Hankyu Osaka-Umeda → Katsura → Arashiyama','Kyoto Line, change at Katsura · ~50 min · ~¥410'],['🚆','Arashiyama → Katsura → Kyoto-Kawaramachi','Hankyu · ~25–35 min · shops and matcha around Shijo'],['🚆','Kawaramachi → Osaka-Umeda','Hankyu limited express · ~43 min · ¥410'],['🚇','Umeda → Namba','Midosuji Line · allow ~1h15–1h30 each way in total']], items:[
-  ['08:00','Early train to Arashiyama — bamboo grove before the crowds', 'Arashiyama Bamboo Grove'],
-  ['12:00','Kyoto washi and calligraphy brush shops'],
-  ['14:30','Matcha desserts'],
-  ['17:00','Back in Osaka, easy dinner'] ]},
- {d:'2026-12-14', dow:'Mon', title:'Universal Studios Japan', go:[['🚶','MIMARU → Kintetsu-Nippombashi','~5-min walk'],['🚆','Hanshin Namba Line → Nishikujo','~10 min · take a train toward Amagasaki / Kobe-Sannomiya'],['🚆','JR Yumesaki (Sakurajima) Line → Universal City','2 stops, ~6 min · whole trip ~30 min, ~¥400'],['↩︎','Going home','Same route in reverse; trains are packed right after closing, so leave after the show or a bit later']], items:[
+ {d:'2026-12-13', dow:'Sun', city:'Osaka', title:'Slow Sunday in Shinsaibashi', go:[['🚶','All walking today','Shinsaibashi-suji and Amerikamura are 10–15 min from MIMARU'],['🚇','If legs are tired','Midosuji Line Namba ↔ Shinsaibashi, 1 stop']], items:[
+  ['','No alarms. Breakfast near the hotel.'],
+  ['11:00','Pokémon Center Osaka', 'Pokemon Center Osaka Shinsaibashi'],
+  ['13:00','Jeans scouting: Amerikamura and Shinsaibashi', 'Amerikamura Osaka'],
+  ['15:30','Rest at the hotel'],
+  ['18:30','Easy dinner, early night before USJ'] ]},
+ {d:'2026-12-14', dow:'Mon', city:'Osaka', title:'Universal Studios Japan', go:[['🚶','MIMARU → Kintetsu-Nippombashi','~5-min walk'],['🚆','Hanshin Namba Line → Nishikujo','~10 min · take a train toward Amagasaki / Kobe-Sannomiya'],['🚆','JR Yumesaki (Sakurajima) Line → Universal City','2 stops, ~6 min · whole trip ~30 min, ~¥400'],['↩︎','Going home','Same route in reverse; trains are packed right after closing, so leave after the show or a bit later']], items:[
   ['07:30','Arrive before opening. Studio Pass + Express Pass 8 QR codes in Klook.', 'Universal Studios Japan'],
   ['','Follow the ride times on the Express Pass voucher (Super Nintendo World timed entry included)'],
   ['','Super Nintendo World · Donkey Kong Country · Harry Potter · Minion Park'],
-  ['17:30','Light Up the Night Christmas show, then home'] ]},
- {d:'2026-12-15', dow:'Tue', title:'Kobe, then Arima', go:[['🧳','Big bags stay at MIMARU','Pack one overnight bag each — buses to Arima have little luggage space'],['🚆','Kintetsu-Nippombashi → Kobe-Sannomiya · Hanshin Namba Line','Direct rapid express · ~45 min · ~¥420'],['🚶','Sannomiya → Kitano','~15-min uphill walk'],['🚌','Sannomiya Bus Terminal → Arima Onsen · JR Arima Express bus','~30 min · ¥780'],['🚕','Bus stop → Taketoritei','Short taxi ride (5 people = 2 taxis) or ask the ryokan about pickup']], items:[
-  ['09:00','Big bags stay at MIMARU. Train to Sannomiya.'],
-  ['10:30','Kitano foreign houses walk', 'Kitano Ijinkan Kobe'],
-  ['12:30','Kobe beef teppanyaki lunch set'],
-  ['14:30','Bus to Arima Onsen (~30 min)'],
-  ['15:30','Check in at Taketoritei Maruyama. Private family bath.', 'Taketoritei Maruyama Arima'],
-  ['18:30','Kaiseki dinner'] ]},
- {d:'2026-12-16', dow:'Wed', title:'Arima slow day + Rokko sunset', go:[['🚶','Ryokan → Rokko-Arima Ropeway station','~15-min walk from Arima Onsen station; taxi if it\'s cold'],['🚡','Ropeway up Mt. Rokko and back','Check the last car down before you go up'],['🚶','Arima town','Everything else is walkable']], items:[
-  ['','No alarms. Japanese breakfast, second soak.'],
-  ['11:00','Onsen-town stroll', 'Arima Onsen'],
-  ['15:00','Rokko-Arima Ropeway up Mt. Rokko. Warm layers!', 'Rokko Arima Ropeway Arima Onsen Station'],
-  ['16:50','Sunset and early city lights'],
-  ['18:30','Dinner at the ryokan'] ]},
- {d:'2026-12-17', dow:'Thu', title:'Kobe harbor, back to Osaka', go:[['🚌','Arima Onsen → Shin-Kobe · JR bus','~30 min'],['🚡','Nunobiki Ropeway','Starts beside Shin-Kobe Station · up to the herb gardens and back'],['🚇','Shin-Kobe → Sannomiya · subway','~2 min'],['🚆','JR Sannomiya → Kobe Station (Harborland)','2 stops'],['🚆','Back to Osaka · Hanshin Namba Line','Kobe-Sannomiya → Kintetsu-Nippombashi · ~45 min · ~¥420']], items:[
-  ['10:30','Check out'],
-  ['11:30','Nunobiki ropeway and herb gardens', 'Kobe Nunobiki Herb Gardens Ropeway'],
-  ['13:30','Harborland lunch', 'Kobe Harborland'],
-  ['16:00','Back at MIMARU, rest'],
+  ['17:30','Holiday show, then home'] ]},
+ {d:'2026-12-15', dow:'Tue', city:'Kyoto', title:'Kyoto: Arashiyama & the lit-up train', go:[['🚇','Namba → Umeda · Midosuji Line','~4 min'],['🚆','Hankyu Osaka-Umeda → Katsura → Arashiyama','Kyoto Line, change at Katsura · allow 70–90 min door to door'],['🚆','Saga-Arashiyama → Umahori · JR Sagano Line','~10 min · short walk to Torokko Kameoka for the train back'],['🚂','Sagano Romantic Train · Torokko Kameoka → Torokko Saga','~25 min along the river · lit up from the 16:30 departure · last season for the old cars, book seats ahead'],['🚆','Hankyu Arashiyama → Osaka-Umeda → Namba','Same way back']], items:[
+  ['08:30','Train to Arashiyama'],
+  ['10:00','Bamboo grove, then Togetsukyo Bridge', 'Arashiyama Bamboo Grove'],
+  ['11:30','Monkey Park Iwatayama (Isaiah\'s pick)', 'Monkey Park Iwatayama'],
+  ['13:00','Lunch and matcha desserts in Arashiyama'],
+  ['15:00','Craft and souvenir shops on the main street, warm up in a café'],
+  ['16:30','Sagano Romantic Train, lit up at dusk', 'Torokko Kameoka Station'],
+  ['','If on during our visit: Arashiyama Hanatouro lanterns (5:00–8:30 PM)'],
+  ['19:30','Back in Osaka, easy dinner'] ]},
+ {d:'2026-12-16', dow:'Wed', city:'Kobe', title:'Slow morning, Kobe beef night', go:[['🚆','Kintetsu-Nippombashi → Kobe-Sannomiya · Hanshin Namba Line','Direct rapid express · ~45 min · ~¥420'],['🚶','Sannomiya → Kitano','~15-min uphill walk'],['🚆','JR Sannomiya → Kobe Station (Harborland)','2 stops'],['🚆','Back to Osaka · Hanshin Namba Line','Kobe-Sannomiya → Kintetsu-Nippombashi · ~45 min']], items:[
+  ['','No alarms. Late breakfast.'],
+  ['12:30','Train to Kobe'],
+  ['13:30','Kitano foreign houses walk', 'Kitano Ijinkan Kobe'],
+  ['15:00','Nankinmachi Chinatown street food', 'Nankinmachi Kobe'],
+  ['16:30','Harborland at sunset and the harbor lights', 'Kobe Harborland'],
+  ['18:30','Kobe beef teppanyaki dinner (book ahead)'],
+  ['21:00','Train back to Namba'] ]},
+ {d:'2026-12-17', dow:'Thu', city:'Nara', title:'Nara: deer & the winter festival', go:[['🚶','MIMARU → Kintetsu-Nippombashi','~5-min walk'],['🚆','Kintetsu Nara Line → Kintetsu-Nara','Rapid express ~36–40 min · ~¥680 · trains every few minutes'],['🚶','Kintetsu-Nara → Nara Park','~5-min walk; everything else is walkable']], items:[
+  ['09:30','Train to Nara'],
+  ['10:30','Feed the deer in Nara Park (bow first!)', 'Nara Park'],
+  ['12:00','Kasuga Wakamiya On-matsuri: the historical procession (about 500 people in costume) through Nara from noon. Free.', 'Kasuga Taisha'],
+  ['14:00','Tōdai-ji and the giant Buddha', 'Todaiji Temple'],
+  ['16:00','Train back, rest at MIMARU'],
   ['18:30','Crab feast in Dotonbori'] ]},
- {d:'2026-12-18', dow:'Fri', title:'Sashimi, shopping, fly home', go:[['🚶','All walking today','Kuromon 3–5 min · Den Den Town ~10 min · Amerikamura ~15 min'],['🚆','17:30 Nankai Namba → KIX · Rapi:t','4-min walk to the station · ~38 min · at KIX ~18:15']], items:[
+ {d:'2026-12-18', dow:'Fri', city:'Osaka', title:'Sashimi, shopping, fly home', go:[['🚶','All walking today','Kuromon 3–5 min · Den Den Town ~10 min · Amerikamura ~15 min'],['🚐','~17:45 MIMARU → KIX · airport van (to book)','~50–60 min · must fit 5 big bags · or Rapi:t from Nankai Namba (~38 min, 4-min walk)']], items:[
   ['08:00','Kuromon Market sashimi breakfast', 'Kuromon Ichiba Market'],
-  ['10:30','Check out, leave bags at the front desk'],
+  ['10:30','Check out by 11:00, leave bags at the front desk'],
   ['11:00','Parents: jeans in Amerikamura & Horie. Artaj & Heaven take Isaiah to Den Den Town.', 'Amerikamura Osaka'],
   ['14:30','Farewell wagyu yakiniku lunch'],
-  ['17:30','Collect bags, Rapi:t to KIX'],
-  ['18:55','At the Jetstar counter'],
+  ['17:30','Collect bags, airport van to KIX'],
+  ['18:55','At the Jetstar counter (closes 1 hr before departure)'],
   ['21:55','GK81 departs · lands Manila 01:40 Sat Dec 19'] ]}
 ];
 
 const PACK_BASE = {
+ 'To do':['Isaiah: exit clearance (ECC) at the Bureau of Immigration, in person, by Dec 7','Fund the debit card ending 9083 before Nov 30 (MIMARU ₱150,403)','Fund the Visa debit ending 3731 before Dec 5 (MIMARU ₱91,435)','Ask MIMARU to keep us in the same suite Dec 10–18','Upgrade the Dec 11 pickup to a van that fits 5 bags (Trip.com chat)','Book the Dec 18 airport van for ~17:45','Book Sagano Romantic Train seats for Dec 15','Reserve Kobe beef dinner for Dec 16','eSIMs for 5 phones','eTravel for all 5 (Dec 8–10)','Travel tax ₱1,620 each for the dual citizens (eGov PH app)','Visit Japan Web QR code for each person','Jetstar check-in (online from Dec 9, 2:40 AM, or at the airport)','Save Klook, hotel and flight vouchers offline','Some yen in cash'],
  Shared:['Passports — PH + US for the dual citizens','Isaiah: US passport, ECC, birth certificate','Hotel + ryokan confirmations (screenshots)','Klook USJ vouchers saved offline','Travel insurance details','Credit cards + some yen cash','eSIM or pocket WiFi','Power banks (carry-on only)','Medicines + first-aid','Foldable shopping bags','Compact umbrella'],
- _each:['Warm coat (Osaka ~3–10°C)','Thermal tops / heattech','Scarf, gloves, beanie','Comfortable walking shoes','Socks for slippers at the ryokan','Phone + charger','Toiletries','Daypack','Room for shopping in luggage']
+ _each:['Warm coat (Osaka ~3–10°C)','Thermal tops / heattech','Scarf, gloves, beanie','Comfortable walking shoes','Warm socks','Phone + charger','Toiletries','Daypack','Room for shopping in luggage']
 };
-const PACK_TABS = ['Shared'].concat(PEOPLE);
+const PACK_TABS = ['To do','Shared'].concat(PEOPLE);
 
 const EATS = ['Ramen','Conveyor-belt sushi','Konbini snack runs','Takoyaki & okonomiyaki in Dotonbori','Kobe beef teppanyaki','Wagyu yakiniku','Crab feast','Sashimi at Kuromon','Japanese breakfast','Matcha desserts'];
 
@@ -501,7 +527,15 @@ const PHRASES = [
  ['カードで払えますか？','Kaado de haraemasu ka?','Can I pay by card?'],
  ['いくらですか？','Ikura desu ka?','How much is it?'],
  ['トイレはどこですか？','Toire wa doko desu ka?','Where is the toilet?'],
- ['おいしい！','Oishii!','Delicious!']
+ ['おいしい！','Oishii!','Delicious!'],
+ ['こんにちは','Konnichiwa','Hello'],
+ ['予約しています。デラクルスです。','Yoyaku shite imasu. Dela Cruz desu.','We have a reservation, name Dela Cruz'],
+ ['免税できますか？','Menzei dekimasu ka?','Can I get tax-free?'],
+ ['駅はどこですか？','Eki wa doko desu ka?','Where is the station?'],
+ ['これをください。サイズはありますか？','Kore o kudasai. Saizu wa arimasu ka?','This one, please. Do you have my size?'],
+ ['試着してもいいですか？','Shichaku shite mo ii desu ka?','Can I try this on?'],
+ ['写真を撮ってもいいですか？','Shashin o totte mo ii desu ka?','May I take a photo?'],
+ ['助けてください','Tasukete kudasai','Please help me']
 ];
 
 const APPS = [
@@ -519,8 +553,8 @@ const CATS = [ // in-trip budget, pesos
  {k:'Food',b:100000},{k:'Transport & sights',b:40000},{k:'Shopping',b:100000},{k:'Other',b:15000}
 ];
 const PREPAID = [
- ['Jetstar flights',190000],['MIMARU Dec 10–15',150403],['Taketoritei Maruyama ($3,584)',210000],
- ['MIMARU Dec 17–18',23110],['USJ Studio Pass',18560],['USJ Express Pass 8 (add amount)',0]
+ ['Jetstar flights',190000],['MIMARU Dec 10–15 (charged Nov 30)',150403],['MIMARU Dec 15–18 (charged Dec 5)',91435],
+ ['Airport pickup Dec 11 (Trip.com)',5044],['USJ Studio Pass',18560],['USJ Express Pass 8 (add amount)',0]
 ];
 
 /* ========= STATE ========= */
@@ -618,7 +652,7 @@ function renderPlan(){
     const n = Number(day.d.slice(8));
     return '<details class="card day' + (isToday?' today':'') + '"' + (isToday?' open':'') + '>' +
       '<summary><div class="date"><b>' + n + '</b><small>Dec · ' + day.dow + '</small></div>' +
-      '<div><div class="dtitle">' + esc(day.title) + '</div>' + (isToday?'<span class="pill">Today</span>':'') + '</div><span class="chev">›</span></summary>' +
+      '<div><div class="dtitle">' + esc(day.title) + '</div>' + (isToday?'<span class="pill">Today</span>':'') + '</div>' + (wxFor(day) ? wxChip(day) + '<span class="chev" style="margin-left:6px">›</span>' : '<span class="chev">›</span>') + '</summary>' +
       '<div class="items">' + day.items.map(it =>
         '<div class="it"><div class="t">' + esc(it[0]) + '</div><div>' + esc(it[1]) +
         (it[2] ? ' <a class="map" target="_blank" rel="noopener" href="' + M(it[2]) + '">Map</a>' : '') + '</div></div>'
@@ -627,6 +661,35 @@ function renderPlan(){
         '<div class="leg"><span class="m">' + g[0] + '</span><div>' + esc(g[1]) + '<small>' + esc(g[2]) + '</small></div></div>').join('') + '</div>' : '') +
       '</div></details>';
   }).join('');
+}
+
+/* ========= WEATHER (Open-Meteo, no key needed) ========= */
+const CITIES = {Osaka:[34.667,135.501], Kyoto:[35.017,135.677], Kobe:[34.690,135.196], Nara:[34.685,135.843]};
+function wxIcon(c){ return c===0?'☀️':c<=2?'🌤':c===3?'☁️':c<=48?'🌫':c<=67?'🌧':c<=77?'❄️':c<=82?'🌦':c<=86?'🌨':'⛈'; }
+function wxFor(day){ return S.wx && S.wx.data && S.wx.data[day.city] && S.wx.data[day.city][day.d]; }
+function wxChip(day){
+  const w = wxFor(day);
+  return w ? '<span class="wx" style="margin-left:auto">' + wxIcon(w.c) + ' ' + Math.round(w.hi) + '° / ' + Math.round(w.lo) + '°</span>' : '';
+}
+function renderWx(){
+  const el = document.getElementById('wxNow'); if(!el) return;
+  const rows = DAYS.filter(d => d.d >= '2026-12-11').map(d => ({d, w: wxFor(d)})).filter(r => r.w);
+  if(!rows.length){ el.innerHTML = '<div class="muted" style="font-size:13px">Forecasts reach 16 days ahead, so trip days fill in as we get closer.</div>'; return; }
+  el.innerHTML = rows.map(r => '<div class="wxrow"><span>' + r.d.dow + ' ' + Number(r.d.d.slice(8)) + ' · ' + r.d.city + '</span><span>' + wxIcon(r.w.c) + ' ' + Math.round(r.w.hi) + '° / ' + Math.round(r.w.lo) + '°C' + (r.w.p!=null ? ' · ' + r.w.p + '% rain' : '') + '</span></div>').join('') +
+    '<div class="muted" style="font-size:12px;margin-top:4px">More days fill in as the trip gets closer · Open-Meteo · updated ' + new Date(S.wx.ts).toLocaleString('en-PH',{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}) + '</div>';
+}
+async function loadWx(){
+  if(S.wx && Date.now() - S.wx.ts < 3*3600e3) return;
+  const names = Object.keys(CITIES);
+  const url = 'https://api.open-meteo.com/v1/forecast?latitude=' + names.map(n=>CITIES[n][0]).join(',') + '&longitude=' + names.map(n=>CITIES[n][1]).join(',') +
+    '&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Asia%2FTokyo&forecast_days=16';
+  try{
+    const r = await fetch(url); if(!r.ok) return;
+    let j = await r.json(); if(!Array.isArray(j)) j = [j];
+    const data = {};
+    j.forEach((loc,i) => { const d = loc.daily, m = {}; d.time.forEach((t,k) => { m[t] = {hi:d.temperature_2m_max[k], lo:d.temperature_2m_min[k], c:d.weather_code[k], p:d.precipitation_probability_max ? d.precipitation_probability_max[k] : null}; }); data[names[i]] = m; });
+    S.wx = {ts:Date.now(), data}; save(); renderPlan(); renderWx();
+  }catch(e){}
 }
 
 /* ========= BOOKINGS ========= */
@@ -659,9 +722,9 @@ async function unlock(){
 }
 
 /* ========= PACK ========= */
-let packTab = 'Shared';
+let packTab = 'To do';
 function packItems(who){
-  const base = (who==='Shared' ? PACK_BASE.Shared : PACK_BASE._each).map(t => ({key:'pack:'+slug(who)+':'+slug(t), text:t}));
+  const base = (PACK_BASE[who] || PACK_BASE._each).map(t => ({key:'pack:'+slug(who)+':'+slug(t), text:t}));
   const extra = S.items.filter(i=>i.who===who).sort((a,b)=>a.ts-b.ts).map(i => ({key:'item:'+i.id, text:i.text, id:i.id}));
   return base.concat(extra);
 }
@@ -671,7 +734,7 @@ function renderPack(){
     return '<button class="chip' + (w===packTab?' on':'') + '" data-w="' + w + '">' + w + ' ' + done + '/' + its.length + '</button>';
   }).join('');
   const its = packItems(packTab), done = its.filter(i=>S.checks[i.key]).length;
-  document.getElementById('packStat').textContent = packTab + ': ' + done + ' of ' + its.length + ' packed';
+  document.getElementById('packStat').textContent = packTab + ': ' + done + ' of ' + its.length + (packTab==='To do' ? ' done' : ' packed');
   document.getElementById('packBar').style.width = (its.length ? done/its.length*100 : 0) + '%';
   document.getElementById('packList').innerHTML = its.map(i =>
     '<div class="check' + (S.checks[i.key]?' done':'') + '" data-k="' + esc(i.key) + '"><span class="box">' + (S.checks[i.key]?'✓':'') + '</span><span class="lbl">' + esc(i.text) + '</span>' +
@@ -766,11 +829,11 @@ document.getElementById('nav').onclick = e => {
   window.scrollTo(0,0);
 };
 
-function renderAll(){ renderPlan(); renderPack(); renderSpend(); renderEat(); }
-renderCount(); renderAll(); renderBook(); pull();
+function renderAll(){ renderPlan(); renderWx(); renderPack(); renderSpend(); renderEat(); }
+renderCount(); renderAll(); renderBook(); pull(); loadWx();
 setInterval(renderCount, 60000);
 window.addEventListener('online', () => { flush(); pull(); });
-document.addEventListener('visibilitychange', () => { if(!document.hidden) pull(); });
+document.addEventListener('visibilitychange', () => { if(!document.hidden){ pull(); loadWx(); } });
 </script>
 </body>
 </html>
