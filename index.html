@@ -753,7 +753,7 @@ function renderBook(errMsg){
   if(S.pin && S.bookings){
     w.innerHTML = S.bookings.map(b =>
       '<div class="card"><span class="pill">' + esc(b.type) + '</span><h3 style="margin-top:6px">' + esc(b.title) + '</h3>' +
-      '<div style="margin-top:6px">' + b.lines.map(l => '<div class="muted" style="color:var(--ink);padding:3px 0">' + esc(l) + '</div>').join('') + '</div></div>'
+      '<div style="margin-top:6px">' + b.lines.map(l => '<div class="muted" style="color:var(--ink);padding:3px 0">' + (/^https:\/\/\S+$/.test(l) ? '<a href="' + esc(l) + '" target="_blank" rel="noopener" style="color:var(--gold);font-weight:600">Open ↗</a>' : esc(l)) + '</div>').join('') + '</div></div>'
     ).join('') + '<button class="btn ghost" id="lock">Lock this phone</button>';
     document.getElementById('lock').onclick = () => { S.pin=''; S.bookings=null; save(); renderBook(); pull(); };
     return;
