@@ -893,7 +893,16 @@ function renderAll(){ renderPlan(); renderWx(); renderPack(); renderSpend(); ren
 renderCount(); renderAll(); renderBook(); pull(); loadWx();
 setInterval(renderCount, 60000);
 window.addEventListener('online', () => { flush(); pull(); });
-document.addEventListener('visibilitychange', () => { if(!document.hidden){ pull(); loadWx(); } });
+const BUILD = '2026-11-28b';
+async function checkUpdate(){
+  try{
+    const t = await (await fetch(location.pathname + '?v=' + Date.now(), {cache:'no-store'})).text();
+    const m = t.match(/const BUILD = '([^']+)'/);
+    if(m && m[1] !== BUILD) location.reload();
+  }catch(e){}
+}
+document.addEventListener('visibilitychange', () => { if(!document.hidden){ checkUpdate(); pull(); loadWx(); } });
+checkUpdate();
 </script>
 </body>
 </html>
