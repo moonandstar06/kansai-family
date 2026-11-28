@@ -514,14 +514,15 @@ const DAYS = [
  {d:'2026-12-14', dow:'Mon', city:'Osaka', title:'Universal Studios Japan', go:[['🚶','MIMARU → Kintetsu-Nippombashi','~5-min walk'],['🚆','Hanshin Namba Line → Nishikujo','~10 min · toward Amagasaki / Kobe-Sannomiya'],['🚆','JR Yumesaki Line → Universal City','2 stops, ~6 min · whole trip ~30 min, ~¥400'],['↩︎','Going home','Same route in reverse; trains are packed right after closing']], items:[
   ['07:30','Arrive before opening. Each person needs 2 tickets: Studio Pass (gate) + Express Pass (rides). Both are in the Drive folder.', 'Universal Studios Japan'],
   ['08:30','No set time: Harry Potter and the Forbidden Journey, plus one from Choice A (JAWS or Jurassic Park) and one from Choice B (Minion Mayhem or Flying Dinosaur). Do these first while lines are short.'],
-  ['11:00','Early lunch (before the noon crowds), then walk to Super Nintendo World'],
+  ['11:00','Quick snack, then walk to Super Nintendo World. Be at the entrance by 11:20.'],
   ['11:30','EXPRESS · Super Nintendo World entry (11:30–12:30) + Mario Kart: Koopa\'s Challenge (11:30–12:00)', 'Super Nintendo World USJ'],
   ['12:00','EXPRESS · Yoshi\'s Adventure (12:00–12:30)'],
   ['12:30','EXPRESS · Mine Cart Madness, Donkey Kong Country (12:30–13:00)'],
+  ['13:15','Late lunch (crowds thin out after 13:00), then free time and non-Express rides'],
   ['15:00','EXPRESS · Flight of the Hippogriff (15:00–15:30)'],
   ['16:00','EXPRESS · Villain-Con Minion Blast (16:00–16:30)'],
   ['17:30','Holiday show, then home'] ],
-  tips:['Save: eat a big konbini breakfast before you go; park food is pricey and lines are long at noon. Eat lunch at 11:00 or 14:00.','Save: buy USJ merch at the end of the day, or skip it — the CityWalk shops outside the gate carry much of the same.','Bring: a power bank for the USJ app (wait times, Nintendo World entry).']},
+  tips:['Save: eat a big konbini breakfast before you go; park food is pricey and lines are long at noon. Snack at 11:00, real lunch after Mine Cart (~13:15).','Save: buy USJ merch at the end of the day, or skip it — the CityWalk shops outside the gate carry much of the same.','Bring: a power bank for the USJ app (wait times, Nintendo World entry).']},
  {d:'2026-12-15', dow:'Tue', city:'Kyoto', title:'Kyoto: Arashiyama & the lit-up train', go:[['🚇','Namba → Umeda · Midosuji Line','~4 min'],['🚆','Hankyu Osaka-Umeda → Katsura → Arashiyama','Change at Katsura · allow 70–90 min door to door · tap ICOCA'],['🚶','Togetsukyo → Shoraian','Cross the bridge, then ~15-min riverside walk upstream'],['🚆','Saga-Arashiyama → Umahori · JR Sagano Line','~7 min · then ~10-min walk to Torokko Kameoka'],['🚂','Sagano Romantic Train · Torokko Kameoka → Torokko Saga','BOOKED · 4 adults + 1 child · ~25 min · open "Use the Ticket" in the email and show the QR at the gate'],['🚆','Hankyu Arashiyama → Katsura → Osaka-Umeda → Namba','Same way back']], items:[
   ['08:30','Leave MIMARU for Arashiyama'],
   ['10:00','Tenryū-ji garden, then out the north gate into the Bamboo Grove', 'Tenryuji Temple'],
@@ -898,7 +899,7 @@ function renderAll(){ renderPlan(); renderWx(); renderPack(); renderSpend(); ren
 renderCount(); renderAll(); renderBook(); pull(); loadWx();
 setInterval(renderCount, 60000);
 window.addEventListener('online', () => { flush(); pull(); });
-const BUILD = '2026-11-28c';
+const BUILD = '2026-11-28d';
 async function checkUpdate(){
   try{
     const t = await (await fetch(location.pathname + '?v=' + Date.now(), {cache:'no-store'})).text();
