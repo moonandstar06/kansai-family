@@ -653,6 +653,11 @@ async function pull(){
   try{
     const res = await apiGet('state');
     if(!res.ok){ if(res.error==='pin'){ S.pin=''; save(); setSync('Enter the family PIN in Bookings to sync.'); } return; }
+    if(res.empty && (Object.keys(S.checks).length || S.expenses.length || S.items.length)){
+      // new backend with nothing saved yet: upload this phone's data instead of wiping it
+      await apiPost({action:'restore', checks:S.checks, expenses:S.expenses, items:S.items, rate:S.rate});
+      setSync('Synced with the family ✓'); return;
+    }
     // keep local ops that haven't synced yet on top of server state
     S.checks = res.checks || {}; S.expenses = res.expenses || []; S.items = res.items || [];
     if(res.rate) S.rate = res.rate;
