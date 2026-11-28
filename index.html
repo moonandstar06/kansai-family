@@ -280,6 +280,36 @@
       <div id="expList" class="muted" style="margin-top:4px">Nothing logged yet.</div>
     </div>
 
+    <details class="card" open>
+      <summary style="cursor:pointer"><h3 style="display:inline">Luxury for less: our rules</h3></summary>
+      <div style="margin-top:8px;font-size:14px">
+        <div class="leg"><span class="m">🍽</span><div>Splurge at lunch, not dinner<small>The same chef and beef often cost far less at lunch. Kobe's Mouriya averages about ¥13,000 at lunch vs ¥19,000 at dinner.</small></div></div>
+        <div class="leg"><span class="m">🧾</span><div>Tax refund works differently now<small>Since Nov 1, 2026 tax-free shops charge the full price. Show passports when you pay, keep the items unused, and claim the 10% back at the KIX customs kiosk before check-in.</small></div></div>
+        <div class="leg"><span class="m">💳</span><div>Always pay in yen<small>If a card machine offers "pay in PHP", say no. The shop's exchange rate is worse than your bank's.</small></div></div>
+        <div class="leg"><span class="m">🙅</span><div>No tipping, ever<small>Tea and water are free. Service is included.</small></div></div>
+        <div class="leg"><span class="m">🍱</span><div>Department-store food halls before closing<small>Takashimaya Namba and Hankyu Umeda basements discount bento, sushi and pastries in the last hour. Luxury picnic, half price.</small></div></div>
+        <div class="leg"><span class="m">🥐</span><div>Konbini or bakery breakfast<small>About ¥500–800 each instead of hotel or café prices. Save the money for one great dinner.</small></div></div>
+        <div class="leg"><span class="m">🪪</span><div>Set courses beat à la carte<small>Crab, wagyu and kaiseki all price best as a course. Avoid anything marked "market price".</small></div></div>
+        <div class="leg"><span class="m">🎁</span><div>Food gifts at the airport<small>KIX after security sells the same boxed snacks. Buy them last, carry nothing all week.</small></div></div>
+        <div class="leg"><span class="m">🚕</span><div>Trains over taxis<small>Five of us need two taxis. Tap ICOCA on trains; save taxis and vans for luggage days.</small></div></div>
+      </div>
+    </details>
+
+    <details class="card">
+      <summary style="cursor:pointer"><h3 style="display:inline">Souvenir price guide</h3> <span class="muted">· typical prices</span></summary>
+      <table class="mini" style="margin-top:8px">
+        <tr><td>¥500–800</td><td>Japan-only KitKat bag (supermarkets, Don Quijote; airport and tourist shops cost more)</td></tr>
+        <tr><td>¥100–300</td><td>Gel pens (Sarasa, Uni-ball) at Loft, Hands, Daiso</td></tr>
+        <tr><td>¥150–500</td><td>Washi tape roll</td></tr>
+        <tr><td>¥800–1,500</td><td>Tenugui cotton cloth</td></tr>
+        <tr><td>¥500–2,000</td><td>Chopsticks (best range at Sennichimae Doguyasuji)</td></tr>
+        <tr><td>¥1,500–4,000</td><td>Furoshiki wrapping cloth</td></tr>
+        <tr><td>¥1,000–2,500</td><td>Kyoto matcha, 30–40 g tin</td></tr>
+        <tr><td>¥15,000–30,000</td><td>Japanese selvedge jeans (indie shops in Amerikamura, Horie)</td></tr>
+      </table>
+      <div class="muted" style="margin-top:6px">Our rough guide, not shop quotes. If something is well above these, look around the next corner first.</div>
+    </details>
+
     <details class="card">
       <summary style="cursor:pointer"><h3 style="display:inline">Already paid before the trip</h3> <span class="muted" id="preTotal"></span></summary>
       <table class="mini" id="preTable" style="margin-top:8px"></table>
@@ -449,74 +479,87 @@ const DAYS = [
  {d:'2026-12-10', dow:'Thu', city:'Osaka', title:'Night departure', go:[['🚐','Home → NAIA Terminal 3','Book a 7-seater van or Grab for 5 people + bags']], items:[
   ['22:30','Leave home for NAIA Terminal 3'],
   ['23:40','At the Jetstar counter (no online check-in). Dual citizens: PH passport at immigration, US passport at check-in. Isaiah: US passport + ECC + birth certificate.'] ]},
- {d:'2026-12-11', dow:'Fri', city:'Osaka', title:'Land, sleep, Dotonbori', go:[['🚐','KIX T1 → MIMARU · Trip.com private van','Pickup 07:50 at the arrivals exit · look for the sign "Charisma/DELA CRUZ 8310" · ~50 min'],['🚶','MIMARU → Dotonbori','~10-min walk']], items:[
+ {d:'2026-12-11', dow:'Fri', city:'Osaka', title:'Land, sleep, Matsusaka beef night', go:[['🚐','KIX T1 → MIMARU · Trip.com private van','Pickup 07:50 at the arrivals exit · sign "Charisma/DELA CRUZ 8310" · ~50 min'],['🚶','MIMARU → Dotonbori & Hozenji Yokocho','~10-min walk']], items:[
   ['02:40','GK82 departs Manila'],
   ['07:20','Land at Kansai Airport (KIX) T1. Immigration, bags, then out to arrivals.'],
   ['07:50','Meet the driver at the arrivals exit (sign: Charisma/DELA CRUZ 8310)'],
   ['09:00','Check in at MIMARU — the room is ours from the night before. Sleep until lunch.', 'MIMARU Osaka Namba Station'],
-  ['16:00','Takoyaki and okonomiyaki in Dotonbori', 'Dotonbori Osaka'],
-  ['19:00','Konbini run, early night'] ]},
- {d:'2026-12-12', dow:'Sat', city:'Osaka', title:'Umeda play, sky view & city lights', go:[['🚇','Namba → Umeda · Midosuji Line (red)','~4 min · ~¥240 · tap your IC card'],['🚶','Within Umeda','Daimaru, Loft and Hands are close together · Umeda Sky Building ~10 min from Osaka Station through the underground walkway'],['🚶','Umeda Sky → Nakanoshima','~20-min walk, or Midosuji Line 1 stop to Yodoyabashi'],['🚶','Home along Midosuji','The lit-up boulevard runs to Namba (~40 min walk) · or Midosuji Line from Yodoyabashi, ~6 min']], items:[
+  ['13:00','Light lunch, then a slow Dotonbori walk and takoyaki snack', 'Dotonbori Osaka'],
+  ['16:00','Rest at the hotel'],
+  ['18:30','DINNER · Yakiniku M, Hozenji Yokocho — Matsusaka beef in a private room. Courses ¥11,000 (Special) or ¥13,200 (Premium) per person. Reserve.', 'Matsusaka Gyu Yakiniku M Hozenji Yokocho'],
+  ['20:30','Stroll the lantern-lit Hozenji alley; splash water on the moss-covered Mizukake Fudō', 'Hozenji Temple Osaka'] ],
+  tips:['Shops: Hozenji Yokocho and the Dotonbori side streets have small shops for chopsticks, tenugui cloths and Osaka snacks.','Save: buy snacks and drinks at a konbini, not the Dotonbori stalls. Same brands for about half the price.','Luxe: Yakiniku M\'s private rooms cost nothing extra. Ask for one when you book.']},
+ {d:'2026-12-12', dow:'Sat', city:'Osaka', title:'Umeda, sky view & night cruise', go:[['🚇','Namba → Umeda · Midosuji Line (red)','~4 min · ~¥240'],['🚶','Within Umeda','Daimaru, Loft and Hands are close together · Umeda Sky ~10 min from Osaka Station'],['🚆','Osaka → Kyobashi · JR Osaka Loop Line','~8 min · then ~15-min walk SW to Osaka Castle Park Pier (Shiromachi-minato)'],['🛳','OSAKA NIGHTSTREAM · Osaka Castle Park Pier → Yodoyabashi','19:00 sailing · ~45 min · ¥4,000 · check in 15 min before'],['🚇','Yodoyabashi → Namba · Midosuji Line','~6 min, or walk home under the Midosuji lights (~40 min)']], items:[
   ['10:00','Nintendo Osaka', 'Nintendo Osaka Daimaru Umeda'],
   ['11:30','Loft and Hands for stationery', 'Loft Umeda'],
   ['13:00','Ramen lunch'],
-  ['14:00','Ghibli shop, then rest at a café', 'Donguri Republic Umeda'],
-  ['16:00','Umeda Sky Building: open-air observatory for sunset (~4:50 PM), then the Christmas market below', 'Umeda Sky Building'],
-  ['18:00','Nakanoshima projection mapping on the Central Public Hall (5:30–9:30 PM, free)', 'Osaka City Central Public Hall'],
-  ['19:00','Dinner, then walk the Midosuji illuminations back toward Namba'],
-  ['','Option: Takarazuka Revue matinee (Chari)'] ]},
- {d:'2026-12-13', dow:'Sun', city:'Osaka', title:'Castle, retro Osaka & Christmas market', go:[['🚇','Namba → Tanimachi 4-chome · Sennichimae → Tanimachi Line','~10 min · Osaka Castle park entrance ~10-min walk'],['🚇','Castle → Ebisucho (Shinsekai) · Tanimachi/Sakaisuji lines','~20 min'],['🚶','Shinsekai → Tennoji Park','~10-min walk'],['🚇','Tennoji → Namba · Midosuji Line','~6 min']], items:[
+  ['14:00','Ghibli shop, then a café break', 'Donguri Republic Umeda'],
+  ['16:00','Umeda Sky Building: open-air observatory for sunset (~4:50 PM)', 'Umeda Sky Building'],
+  ['17:00','Early dinner at the Christmas market below (mulled wine, sausages, stew) + Takimi-koji retro street on B1F'],
+  ['18:00','Train to Kyobashi, walk to Osaka Castle Park Pier', 'Osaka Castle Park Pier Shiromachi'],
+  ['19:00','OSAKA NIGHTSTREAM night cruise: Osaka Castle to Nakanoshima, dashi tasting + music fountain show. Reserve.'],
+  ['19:50','Off at Yodoyabashi → Nakanoshima projection mapping, 5-min walk (until 9:30 PM, free)', 'Osaka City Central Public Hall'],
+  ['20:30','Late ramen or konbini, then home'] ],
+  tips:['Shops: Takimi-koji (B1F of Umeda Sky) is a Showa-retro lane of small shops and eateries; the observatory ticket includes a ¥200 coupon there.','Save: price-check stationery at Loft, then buy basic gel pens, washi tape and stickers at Daiso or 3COINS for much less.','Luxe for less: the ¥4,000 cruise gives you skyline, castle and lights from the water, which feels like a ¥20,000 night out.']},
+ {d:'2026-12-13', dow:'Sun', city:'Osaka', title:'Castle, retro Osaka & crab night', go:[['🚇','Namba → Tanimachi 4-chome · Sennichimae → Tanimachi Line','~10 min · then ~10-min walk into the park'],['🚇','Castle → Ebisucho (Shinsekai)','~20 min'],['🚶','Shinsekai → Tennoji Park','~10-min walk'],['🚇','Tennoji → Namba · Midosuji Line','~6 min · Kaniyoshi is 1–2 min from Namba Exit 25']], items:[
   ['09:30','Osaka Castle and its park (or Kaiyukan aquarium if Isaiah wants whale sharks)', 'Osaka Castle'],
   ['12:30','Shinsekai: Tsūtenkaku tower and kushikatsu lunch', 'Shinsekai Osaka'],
   ['14:30','Rest at MIMARU (Pokémon Center Shinsaibashi if anyone insists)', 'Pokemon Center Osaka DX'],
-  ['17:00','Tennoji Christmas market at Tenshiba', 'Tennoji Park Tenshiba'],
-  ['18:30','Night view from Abeno Harukas (Harukas 300)', 'Abeno Harukas 300'],
-  ['','Alternative evening: teamLab Botanical Garden, Nagai Park (check December hours)'],
-  ['20:00','Back to Namba, early night before USJ'] ]},
- {d:'2026-12-14', dow:'Mon', city:'Osaka', title:'Universal Studios Japan', go:[['🚶','MIMARU → Kintetsu-Nippombashi','~5-min walk'],['🚆','Hanshin Namba Line → Nishikujo','~10 min · take a train toward Amagasaki / Kobe-Sannomiya'],['🚆','JR Yumesaki (Sakurajima) Line → Universal City','2 stops, ~6 min · whole trip ~30 min, ~¥400'],['↩︎','Going home','Same route in reverse; trains are packed right after closing, so leave after the show or a bit later']], items:[
+  ['16:30','Tennoji Christmas market at Tenshiba', 'Tennoji Park Tenshiba'],
+  ['18:00','Night view from Abeno Harukas (Harukas 300)', 'Abeno Harukas 300'],
+  ['19:30','DINNER · Kaniyoshi, Dotonbori — snow crab course from ~¥12,320 per person (tax + service included). Reserve.', 'Kaniyoshi Namba Dotonbori'] ],
+  tips:['Shops: Sennichimae Doguyasuji, the kitchen-tools street by Namba, sells real chopsticks, knives and plastic food samples at local prices.','Save: Shinsekai kushikatsu is ¥100–300 a skewer. One rule: no double-dipping in the sauce.','Save: crab set courses are better value than ordering à la carte. Pick the course before you sit down.']},
+ {d:'2026-12-14', dow:'Mon', city:'Osaka', title:'Universal Studios Japan', go:[['🚶','MIMARU → Kintetsu-Nippombashi','~5-min walk'],['🚆','Hanshin Namba Line → Nishikujo','~10 min · toward Amagasaki / Kobe-Sannomiya'],['🚆','JR Yumesaki Line → Universal City','2 stops, ~6 min · whole trip ~30 min, ~¥400'],['↩︎','Going home','Same route in reverse; trains are packed right after closing']], items:[
   ['07:30','Arrive before opening. Studio Pass + Express Pass 8 QR codes in Klook.', 'Universal Studios Japan'],
   ['','Follow the ride times on the Express Pass voucher (Super Nintendo World timed entry included)'],
   ['','Super Nintendo World · Donkey Kong Country · Harry Potter · Minion Park'],
-  ['17:30','Holiday show, then home'] ]},
- {d:'2026-12-15', dow:'Tue', city:'Kyoto', title:'Kyoto: Arashiyama & the lit-up train', go:[['🚇','Namba → Umeda · Midosuji Line','~4 min'],['🚆','Hankyu Osaka-Umeda → Katsura → Arashiyama','Kyoto Line, change at Katsura · allow 70–90 min door to door · tap ICOCA'],['🚆','Saga-Arashiyama → Umahori · JR Sagano Line','~7 min · then ~10-min walk to Torokko Kameoka'],['🚂','Sagano Romantic Train · Torokko Kameoka → Torokko Saga','BOOKED · 4 adults + 1 child · ~25 min · open "Use the Ticket" in the email and show the QR at the gate'],['🚆','Hankyu Arashiyama → Katsura → Osaka-Umeda → Namba','Same way back']], items:[
+  ['17:30','Holiday show, then home'] ],
+  tips:['Save: eat a big konbini breakfast before you go; park food is pricey and lines are long at noon. Eat lunch at 11:00 or 14:00.','Save: buy USJ merch at the end of the day, or skip it — the CityWalk shops outside the gate carry much of the same.','Bring: a power bank for the USJ app (wait times, Nintendo World entry).']},
+ {d:'2026-12-15', dow:'Tue', city:'Kyoto', title:'Kyoto: Arashiyama & the lit-up train', go:[['🚇','Namba → Umeda · Midosuji Line','~4 min'],['🚆','Hankyu Osaka-Umeda → Katsura → Arashiyama','Change at Katsura · allow 70–90 min door to door · tap ICOCA'],['🚶','Togetsukyo → Shoraian','Cross the bridge, then ~15-min riverside walk upstream'],['🚆','Saga-Arashiyama → Umahori · JR Sagano Line','~7 min · then ~10-min walk to Torokko Kameoka'],['🚂','Sagano Romantic Train · Torokko Kameoka → Torokko Saga','BOOKED · 4 adults + 1 child · ~25 min · open "Use the Ticket" in the email and show the QR at the gate'],['🚆','Hankyu Arashiyama → Katsura → Osaka-Umeda → Namba','Same way back']], items:[
   ['08:30','Leave MIMARU for Arashiyama'],
-  ['10:00','Walk across Togetsukyo Bridge', 'Togetsukyo Bridge'],
-  ['10:20','Tenryū-ji garden, then out the north gate into the Bamboo Grove', 'Tenryuji Temple'],
-  ['11:30','Ōkōchi Sansō villa garden (matcha included) at the end of the bamboo path', 'Okochi Sanso'],
-  ['12:30','Lunch: yudofu (Kyoto winter tofu hot pot) or street food on the main road'],
-  ['13:45','Monkey Park Iwatayama: 20-min uphill walk, monkeys + city view', 'Monkey Park Iwatayama'],
-  ['15:00','Matcha by the river, foot bath and Kimono Forest at Randen Arashiyama station', 'Randen Arashiyama Station'],
+  ['10:00','Tenryū-ji garden, then out the north gate into the Bamboo Grove', 'Tenryuji Temple'],
+  ['11:15','Ōkōchi Sansō villa garden (matcha included) at the end of the bamboo path', 'Okochi Sanso'],
+  ['12:30','LUNCH · Shoraian — Michelin-starred tofu kaiseki in a riverside house. Reserve.', 'Shoraian Arashiyama'],
+  ['14:15','Monkey Park Iwatayama: 20-min uphill walk, monkeys + city view', 'Monkey Park Iwatayama'],
+  ['15:15','Foot bath and Kimono Forest at Randen Arashiyama station', 'Randen Arashiyama Station'],
   ['15:50','JR Saga-Arashiyama → Umahori, walk to Torokko Kameoka', 'Torokko Kameoka Station'],
   ['16:30','Sagano Romantic Train, lit up at dusk (check the exact time on the e-ticket)'],
   ['17:00','If on tonight: Arashiyama Hanatouro lanterns'],
-  ['18:30','Hankyu back to Osaka, easy dinner'] ]},
+  ['18:30','Hankyu back to Osaka, easy dinner'] ],
+  tips:['Shops: the main street from Togetsukyo to the station has matcha, yatsuhashi sweets and small craft shops. Torokko Saga station has train souvenirs.','Save: matcha powder to take home — typically ~¥1,000–2,500 for a 30–40 g tin; check the gram size before comparing prices.','Luxe for less: kaiseki at lunch costs much less than the same restaurant at dinner.']},
  {d:'2026-12-16', dow:'Wed', city:'Kobe', title:'Slow morning, Kobe beef night', go:[['🚆','Kintetsu-Nippombashi → Kobe-Sannomiya · Hanshin Namba Line','Direct rapid express · ~45 min · ~¥420'],['🚶','Sannomiya → Kitano','~15-min uphill walk'],['🚆','JR Sannomiya → Kobe Station (Harborland)','2 stops'],['🚆','Back to Osaka · Hanshin Namba Line','Kobe-Sannomiya → Kintetsu-Nippombashi · ~45 min']], items:[
   ['','No alarms. Late breakfast.'],
   ['12:30','Train to Kobe'],
   ['13:30','Kitano foreign houses walk', 'Kitano Ijinkan Kobe'],
-  ['15:00','Nankinmachi Chinatown street food', 'Nankinmachi Kobe'],
+  ['15:00','Nankinmachi Chinatown street food, then Motomachi shopping street', 'Nankinmachi Kobe'],
   ['16:30','Harborland at sunset and the harbor lights', 'Kobe Harborland'],
-  ['18:30','Kobe beef teppanyaki dinner (book ahead)'],
-  ['21:00','Train back to Namba'] ]},
- {d:'2026-12-17', dow:'Thu', city:'Nara', title:'Nara: deer & the winter festival', go:[['🚶','MIMARU → Kintetsu-Nippombashi','~5-min walk'],['🚆','Kintetsu Nara Line → Kintetsu-Nara','Rapid express ~36–40 min · ~¥680 · trains every few minutes'],['🚶','Kintetsu-Nara → Nara Park','~5-min walk; everything else is walkable']], items:[
+  ['18:30','DINNER · Aburi Niku Kobo Wakkoku (Kitanozaka) — teppanyaki Kobe beef, ~¥10,000–15,000 per person. Backup: Royal Mouriya. Reserve.', 'Aburi Niku Kobo Wakkoku Kitanozaka'],
+  ['21:00','Train back to Namba'] ],
+  tips:['Shops: Motomachi shopping street (next to Chinatown) is a long covered arcade of old-style shops for Kobe sweets and gifts.','Save: Nankinmachi steamed buns and skewers are ¥300–600, so keep it to a snack before the big dinner.','Know: real Kobe beef shops show a bronze nose-print certificate. Ask for "Kobe beef" by name; "wagyu" alone is not Kobe.']},
+ {d:'2026-12-17', dow:'Thu', city:'Nara', title:'Nara deer, festival & Filipino night', go:[['🚶','MIMARU → Kintetsu-Nippombashi','~5-min walk'],['🚆','Kintetsu Nara Line → Kintetsu-Nara','Rapid express ~36–40 min · ~¥680'],['🚶','Kintetsu-Nara → Nara Park','~5-min walk; everything else is walkable'],['🚶','MIMARU → Bamboo','~15-min walk to Higashi-Shinsaibashi · Eight-One Bldg: stairs to 2F, then lift to 4F']], items:[
   ['09:30','Train to Nara'],
   ['10:30','Feed the deer in Nara Park (bow first!)', 'Nara Park'],
-  ['12:00','Kasuga Wakamiya On-matsuri: the historical procession (about 500 people in costume) through Nara from noon. Free.', 'Kasuga Taisha'],
+  ['12:00','Kasuga Wakamiya On-matsuri: historical procession through Nara from noon. Free.', 'Kasuga Taisha'],
   ['14:00','Tōdai-ji and the giant Buddha', 'Todaiji Temple'],
-  ['16:00','Train back, rest at MIMARU'],
-  ['18:30','Crab feast in Dotonbori'] ]},
- {d:'2026-12-18', dow:'Fri', city:'Osaka', title:'Sashimi, shopping, fly home', go:[['🚶','All walking today','Kuromon 3–5 min · Den Den Town ~10 min · Amerikamura ~15 min'],['🚐','~17:45 MIMARU → KIX · airport van (to book)','~50–60 min · must fit 5 big bags · or Rapi:t from Nankai Namba (~38 min, 4-min walk)']], items:[
+  ['15:30','Higashimuki shopping street and Naramachi lanes for souvenirs', 'Naramachi Nara'],
+  ['16:30','Train back, rest at MIMARU'],
+  ['19:00','DINNER with our friend · Philippine Restaurant BAMBOO OSAKA — sisig, crispy pata, bulalo. Message ahead: +81 90-2047-7370.', 'Philippine Restaurant BAMBOO OSAKA'] ],
+  tips:['Shops: Naramachi has small craft shops for deer goods, Nara ink and hand-dyed cloth, quieter and cheaper than the shops by the park gate.','Save: deer crackers (shika senbei) are about ¥200 a bundle from the official stalls; skip the costlier "deer" snacks in shops.','Note: Bamboo is open Tue–Sat evenings, closed Sun–Mon.']},
+ {d:'2026-12-18', dow:'Fri', city:'Osaka', title:'Sashimi, shopping, fly home', go:[['🚶','All walking today','Kuromon 3–5 min · Den Den Town ~10 min · Amerikamura ~15 min'],['🚐','~17:45 MIMARU → KIX · airport van (to book)','~50–60 min · must fit 5 big bags · or Rapi:t from Nankai Namba (~38 min)']], items:[
   ['08:00','Kuromon Market sashimi breakfast', 'Kuromon Ichiba Market'],
   ['10:30','Check out by 11:00, leave bags at the front desk'],
   ['11:00','Parents: jeans in Amerikamura & Horie. Artaj & Heaven take Isaiah to Den Den Town.', 'Amerikamura Osaka'],
-  ['14:30','Farewell wagyu yakiniku lunch'],
+  ['13:30','LUNCH · Okonomiyaki & takoyaki in Dotonbori (e.g., Chibo)', 'Chibo Okonomiyaki Dotonbori'],
+  ['15:00','Last shopping: Shinsaibashi-suji, Daiso / Don Quijote for snacks', 'Shinsaibashi-suji Shopping Street'],
   ['17:30','Collect bags, airport van to KIX'],
-  ['18:55','At the Jetstar counter (closes 1 hr before departure)'],
-  ['21:55','GK81 departs · lands Manila 01:40 Sat Dec 19'] ]}
+  ['18:40','Customs tax-refund kiosk BEFORE check-in: passports + the unused items you bought tax-free'],
+  ['19:00','Jetstar counter (closes 1 hr before departure)'],
+  ['21:55','GK81 departs · lands Manila 01:40 Sat Dec 19'] ],
+  tips:['Save: Kuromon is priced for tourists. Check the price tag before ordering, and skip unpriced "market price" crab or wagyu skewers.','Save: buy boxed snacks (KitKats, Kobe puddings, Royce) at KIX after security. Same brands, no carrying all week.','Tax refund: keep every tax-free receipt together and leave items unopened until home.']}
 ];
 
 const PACK_BASE = {
- 'To do':['Isaiah: exit clearance (ECC) at the Bureau of Immigration, in person, by Dec 7','Fund the debit card ending 9083 before Nov 30 (MIMARU ₱150,403)','Fund the Visa debit ending 3731 before Dec 5 (MIMARU ₱91,435)','Ask MIMARU to keep us in the same suite Dec 10–18','Upgrade the Dec 11 pickup to a van that fits 5 bags (Trip.com chat)','Book the Dec 18 airport van for ~17:45','Reserve Kobe beef dinner for Dec 16','eSIMs for 5 phones','eTravel for all 5 (Dec 8–10)','Travel tax ₱1,620 each for the dual citizens (eGov PH app)','Visit Japan Web QR code for each person','Jetstar check-in (online from Dec 9, 2:40 AM, or at the airport)','Save Klook, hotel and flight vouchers offline','Some yen in cash'],
+ 'To do':['Isaiah: exit clearance (ECC) at the Bureau of Immigration, in person, by Dec 7','Fund the debit card ending 9083 before Nov 30 (MIMARU ₱150,403)','Fund the Visa debit ending 3731 before Dec 5 (MIMARU ₱91,435)','Ask MIMARU to keep us in the same suite Dec 10–18','Upgrade the Dec 11 pickup to a van that fits 5 bags (Trip.com chat)','Book the Dec 18 airport van for ~17:45','Reserve Yakiniku M Hozenji, Dec 11, 18:30, 5 people, private room','Reserve OSAKA NIGHTSTREAM, Dec 12, 19:00 sailing (osaka-nightstream.jp)','Reserve Shoraian lunch, Dec 15, 12:30','Reserve Kaniyoshi crab course, Dec 13, 19:30','Reserve Wakkoku (Kitanozaka) Kobe beef, Dec 16, 18:30','Message Bamboo + our friend for Thu Dec 17, 19:00 (+81 90-2047-7370)','eSIMs for 5 phones','eTravel for all 5 (Dec 8–10)','Travel tax ₱1,620 each for the dual citizens (eGov PH app)','Visit Japan Web QR code for each person','Jetstar check-in (online from Dec 9, 2:40 AM, or at the airport)','Save Klook, hotel and flight vouchers offline','Some yen in cash'],
  Shared:['Passports — PH + US for the dual citizens','Isaiah: US passport, ECC, birth certificate','Hotel + ryokan confirmations (screenshots)','Klook USJ vouchers saved offline','Travel insurance details','Credit cards + some yen cash','eSIM or pocket WiFi','Power banks (carry-on only)','Medicines + first-aid','Foldable shopping bags','Compact umbrella'],
  _each:['Warm coat (Osaka ~3–10°C)','Thermal tops / heattech','Scarf, gloves, beanie','Comfortable walking shoes','Warm socks','Phone + charger','Toiletries','Daypack','Room for shopping in luggage']
 };
@@ -664,6 +707,8 @@ function renderPlan(){
         '<div class="it"><div class="t">' + esc(it[0]) + '</div><div>' + esc(it[1]) +
         (it[2] ? ' <a class="map" target="_blank" rel="noopener" href="' + M(it[2]) + '">Map</a>' : '') + '</div></div>'
       ).join('') +
+      (day.tips ? '<div class="ride" style="background:#f2efe2"><div class="rh" style="color:var(--olive)">Shop smart · save smart</div>' + day.tips.map(t =>
+        '<div class="leg"><span class="m">💡</span><div>' + esc(t) + '</div></div>').join('') + '</div>' : '') +
       (day.go ? '<div class="ride"><div class="rh">Getting around</div>' + day.go.map(g =>
         '<div class="leg"><span class="m">' + g[0] + '</span><div>' + esc(g[1]) + '<small>' + esc(g[2]) + '</small></div></div>').join('') + '</div>' : '') +
       '</div></details>';
