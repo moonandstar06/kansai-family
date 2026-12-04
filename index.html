@@ -774,7 +774,7 @@ const BUDGET = [
   {id:'shArtaj', n:'Artaj · Den Den Town games/anime, clothes', planY:30000},
   {id:'shHeaven', n:'Heaven · Loft stationery, Don Quijote beauty, Sanrio', planY:30000},
   {id:'shIsaiah', n:'Isaiah · Nintendo / Pokémon / USJ toy', planY:20000},
-  {id:'shSherwin', n:'Tatay Sher · Japanese denim, Amerikamura', planY:35000},
+  {id:'shSherwin', n:'Tatay Sher · Japanese denim, Amerikamura', planY:50000},
   {id:'shChari', n:'Mom · your own shopping', planY:30000},
   {id:'shUSJ', n:'USJ merch (shared)', planY:15000},
   {id:'souv', n:'Pasalubong for home · KitKats, Royce, boxed sweets', planY:30000}]},
@@ -1085,7 +1085,7 @@ function renderAll(){ renderPlan(); renderWx(); renderPack(); renderSpend(); ren
 renderCount(); renderAll(); renderBook(); pull(); loadWx();
 setInterval(renderCount, 60000);
 window.addEventListener('online', () => { flush(); pull(); });
-const BUILD = '2026-12-04m';
+const BUILD = '2026-12-04n';
 async function checkUpdate(){
   try{
     const t = await (await fetch(location.pathname + '?v=' + Date.now(), {cache:'no-store'})).text();
