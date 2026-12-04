@@ -717,35 +717,71 @@ const BUDGET = [
  {g:'Getting around Japan', lines:[
   {id:'pickup', n:'KIX → hotel van Dec 11 · Trip.com', plan:5044, paid:5044.01},
   {id:'dropoff', n:'Hotel → KIX Dec 18 · to book', planY:16000},
-  {id:'trains', n:'Trains · ICOCA top-ups, all week', planY:45000},
+  {id:'trains', n:'Trains · ICOCA top-ups, all week (~¥9,000 per person)', planY:45000},
   {id:'sagano', n:'Sagano Romantic Train Dec 15', planY:3960, paidY:3960}]},
- {g:'USJ · Dec 14', lines:[
+ {g:'USJ tickets · Dec 14', lines:[
   {id:'usjpass', n:'Studio Pass × 5 · Klook', plan:18560, paid:18560.2},
-  {id:'usjexp', n:'Express Pass 8 × 5 + flexible cancel · Klook', plan:77495, paid:77494.8},
-  {id:'usjfood', n:'Park food · Kinopio\'s, snacks', planY:30000},
-  {id:'usjmerch', n:'USJ merch', planY:20000}]},
- {g:'Booked meals & experiences', lines:[
-  {id:'yakiniku', n:'Dec 11 · Yakiniku M dinner', planY:65000},
-  {id:'cruise', n:'Dec 12 · NIGHTSTREAM cruise', planY:18500, paidY:18500},
-  {id:'kaniyoshi', n:'Dec 13 · Kaniyoshi crab dinner', planY:55000},
-  {id:'yudofu', n:'Dec 15 · Yudofu Sagano lunch', planY:27500},
-  {id:'genkichi', n:'Dec 16 · Kobe Beef Genkichi dinner', planY:80000},
-  {id:'bamboo', n:'Dec 17 · Bamboo dinner', planY:15000}]},
- {g:'Everyday food', lines:[
-  {id:'bfast', n:'Breakfasts · konbini, Komeda, Kuromon', planY:35000},
-  {id:'lunch', n:'Lunches · ramen, kushikatsu, okonomiyaki', planY:45000},
-  {id:'dinner', n:'Casual dinners · Dec 12, 15, 18', planY:30000},
-  {id:'snacks', n:'Snacks, drinks, coffee', planY:25000}]},
- {g:'Sights', lines:[
-  {id:'sights', n:'Entry fees · Umeda Sky, castle, Harukas, temples, Kitano, Tōdai-ji, deer crackers', planY:40000}]},
+  {id:'usjexp', n:'Express Pass 8 × 5 + flexible cancel · Klook', plan:77495, paid:77494.8}]},
+ {g:'Sights & experiences', lines:[
+  {id:'cruise', n:'Dec 12 · NIGHTSTREAM night cruise', planY:18500, paidY:18500},
+  {id:'sky', n:'Dec 12 · Umeda Sky observatory', planY:8500},
+  {id:'castle', n:'Dec 13 · Osaka Castle + Abeno Harukas 300', planY:11500},
+  {id:'arashi', n:'Dec 15 · Tenryū-ji, Ōkōchi Sansō, Monkey Park, foot bath', planY:11000},
+  {id:'kitano', n:'Dec 16 · Kitano foreign houses', planY:5000},
+  {id:'nara', n:'Dec 17 · Tōdai-ji + deer crackers', planY:5000}]},
+ {g:'Food · Dec 11 Fri', lines:[
+  {id:'f110', n:'Breakfast · konbini in the suite', planY:3500},
+  {id:'f111', n:'Lunch · Ichiran ramen, Dotonbori', planY:7000},
+  {id:'f112', n:'Dinner · Yakiniku M · Special course ¥11,000 pp + drinks', planY:60000},
+  {id:'f113', n:'Snacks & drinks · takoyaki, konbini, water', planY:4000}]},
+ {g:'Food · Dec 12 Sat', lines:[
+  {id:'f120', n:'Breakfast · Komeda\'s morning set', planY:4000},
+  {id:'f121', n:'Lunch · Umeda underground food street', planY:7500},
+  {id:'f122', n:'Dinner · Umeda Sky Christmas market', planY:12500},
+  {id:'f123', n:'Snacks & drinks · Ghibli café break, late konbini', planY:4000}]},
+ {g:'Food · Dec 13 Sun', lines:[
+  {id:'f130', n:'Breakfast · konbini / bakery', planY:3500},
+  {id:'f131', n:'Lunch · Kushikatsu Daruma, Shinsekai', planY:10000},
+  {id:'f132', n:'Dinner · Kaniyoshi crab course ~¥9,000 pp + drinks', planY:50000},
+  {id:'f133', n:'Snacks & drinks · Tennoji Christmas market', planY:4000}]},
+ {g:'Food · Dec 14 Mon', lines:[
+  {id:'f140', n:'Breakfast · konbini before USJ', planY:3500},
+  {id:'f141', n:'Lunch · Kinopio\'s Cafe ~¥3,000 pp', planY:15000},
+  {id:'f142', n:'Dinner · Louie\'s N.Y. Pizza Parlor', planY:10000},
+  {id:'f143', n:'Snacks & drinks · turkey leg, popcorn, Butterbeer', planY:14000}]},
+ {g:'Food · Dec 15 Tue', lines:[
+  {id:'f150', n:'Breakfast · konbini (early start)', planY:3500},
+  {id:'f151', n:'Lunch · Yudofu Sagano ~¥5,500 pp', planY:27500},
+  {id:'f152', n:'Dinner · Namba casual dinner', planY:10000},
+  {id:'f153', n:'Snacks & drinks · matcha soft-serve, sweets', planY:4000}]},
+ {g:'Food · Dec 16 Wed', lines:[
+  {id:'f160', n:'Breakfast · Kuromon Market grazing', planY:10000},
+  {id:'f161', n:'Lunch · light — konbini/bakery', planY:4000},
+  {id:'f162', n:'Dinner · Kobe Beef Genkichi ~¥14,000 pp + drinks', planY:75000},
+  {id:'f163', n:'Snacks & drinks · Chinatown buns, Starbucks Kitano, Kobe pudding', planY:6000}]},
+ {g:'Food · Dec 17 Thu', lines:[
+  {id:'f170', n:'Breakfast · Komeda\'s morning set', planY:4000},
+  {id:'f171', n:'Lunch · Kamameshi Shizuka, Nara', planY:9000},
+  {id:'f172', n:'Dinner · Bamboo (friend\'s restaurant)', planY:15000},
+  {id:'f173', n:'Snacks & drinks · Nakatanidou mochi, drinks', planY:3000}]},
+ {g:'Food · Dec 18 Fri', lines:[
+  {id:'f180', n:'Breakfast · Kuromon Market seafood', planY:10000},
+  {id:'f181', n:'Lunch · Chibo okonomiyaki', planY:9000},
+  {id:'f182', n:'Dinner · early dinner, Namba food floors', planY:7500},
+  {id:'f183', n:'Snacks & drinks · KIX snacks before boarding', planY:3000}]},
  {g:'Shopping', lines:[
-  {id:'souv', n:'Souvenirs & food gifts', planY:80000},
-  {id:'kids', n:'Kids\' spending money · ¥15,000 × 3', planY:45000},
-  {id:'clothes', n:'Clothes · Amerikamura, Uniqlo, GU', planY:60000}]},
+  {id:'shArtaj', n:'Artaj · Den Den Town games/anime, clothes', planY:30000},
+  {id:'shHeaven', n:'Heaven · Loft stationery, Don Quijote beauty, Sanrio', planY:30000},
+  {id:'shIsaiah', n:'Isaiah · Nintendo / Pokémon / USJ toy', planY:20000},
+  {id:'shSherwin', n:'Tatay Sher · Japanese denim, Amerikamura', planY:35000},
+  {id:'shChari', n:'Mom · your own shopping', planY:30000},
+  {id:'shUSJ', n:'USJ merch (shared)', planY:15000},
+  {id:'souv', n:'Pasalubong for home · KitKats, Royce, boxed sweets', planY:30000}]},
  {g:'Buffer', lines:[
   {id:'misc', n:'Misc & emergencies (anything else)', plan:15000}]}
 ];
-const LEGACY_CAT = {'Food':'snacks','Transport & sights':'trains','Shopping':'souv','Other':'misc'};
+
+const LEGACY_CAT = {'Food':'misc','Transport & sights':'trains','Shopping':'souv','Other':'misc'};
 
 /* ========= STATE ========= */
 const LS = 'kc26';
@@ -957,7 +993,7 @@ document.getElementById('packNew').onkeydown = e => { if(e.key==='Enter') addPac
 
 /* ========= SPEND ========= */
 const toPHP = x => x.cur==='JPY' ? x.amt * (S.rate||0.40) : x.amt;
-document.getElementById('cat').innerHTML = BUDGET.map(g => '<optgroup label="' + esc(g.g) + '">' + g.lines.map(l => '<option value="' + l.id + '">' + esc(l.n.split(' · ')[0]) + '</option>').join('') + '</optgroup>').join('');
+document.getElementById('cat').innerHTML = BUDGET.map(g => '<optgroup label="' + esc(g.g) + '">' + g.lines.map(l => '<option value="' + l.id + '">' + esc((g.g.startsWith('Food') ? g.g.replace('Food · ','') + ' · ' : '') + l.n.split(' · ')[0]) + '</option>').join('') + '</optgroup>').join('');
 const LINE = {}; BUDGET.forEach(g => g.lines.forEach(l => LINE[l.id] = l));
 const lineOf = x => LINE[x.cat] ? x.cat : (LEGACY_CAT[x.cat] || 'misc');
 const planOf = l => l.plan != null ? l.plan : l.planY * (S.rate||0.40);
@@ -1046,7 +1082,7 @@ function renderAll(){ renderPlan(); renderWx(); renderPack(); renderSpend(); ren
 renderCount(); renderAll(); renderBook(); pull(); loadWx();
 setInterval(renderCount, 60000);
 window.addEventListener('online', () => { flush(); pull(); });
-const BUILD = '2026-12-04j';
+const BUILD = '2026-12-04k';
 async function checkUpdate(){
   try{
     const t = await (await fetch(location.pathname + '?v=' + Date.now(), {cache:'no-store'})).text();
