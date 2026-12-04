@@ -90,6 +90,19 @@
 
   /* Spend */
   .big{font-family:var(--serif);font-size:30px;color:var(--navy);font-weight:700}
+  .fin3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  .fin3 .big{font-size:20px}
+  .lg{margin-top:14px}
+  .lg>summary{display:flex;justify-content:space-between;align-items:baseline;cursor:pointer;list-style:none;padding:8px 0;border-bottom:2px solid var(--line);font-weight:700}
+  .lg>summary::-webkit-details-marker{display:none}
+  .lg>summary small{font-weight:400;color:var(--muted);font-size:12px}
+  .ln{padding:9px 0;border-bottom:1px dashed var(--line);font-size:14px}
+  .ln .nm{color:var(--ink)}
+  .ln .st{font-size:11px;padding:1px 7px;border-radius:999px;margin-left:6px;white-space:nowrap}
+  .st.paid{background:#e4efdc;color:#3f6b2a}.st.todo{background:#fbe9d7;color:#a0571d}.st.est{background:#eee6d6;color:#6b6f7b}
+  .ln .nums{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-top:4px;font-variant-numeric:tabular-nums;font-size:13px}
+  .ln .nums span b{display:block;font-weight:400;color:var(--muted);font-size:11px}
+  .neg{color:var(--red)} .pos{color:#3f6b2a}
   .cat{margin-top:12px}
   .cat .top{display:flex;justify-content:space-between;font-size:14px}
   .exp{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px dashed var(--line)}
@@ -247,12 +260,20 @@
 
   <!-- SPEND -->
   <section class="tab" id="t-spend">
-    <h2>Spending</h2>
+    <h2>Trip budget</h2>
     <div class="card">
-      <div class="muted">Spent in Japan so far</div>
-      <div class="big" id="spentTotal">₱0</div>
-      <div class="muted" id="spentVs"></div>
-      <div id="cats"></div>
+      <div class="fin3">
+        <div><div class="muted">Budget</div><div class="big" id="finBudget">₱0</div></div>
+        <div><div class="muted">Actual</div><div class="big" id="finActual">₱0</div></div>
+        <div><div class="muted">Left</div><div class="big" id="finLeft">₱0</div></div>
+      </div>
+      <div class="progress" style="margin-top:12px"><i id="finBar" style="width:0%"></i></div>
+      <div class="muted" id="finNote" style="margin-top:8px;font-size:13px"></div>
+    </div>
+    <div class="card">
+      <h3>Budget vs actual</h3>
+      <div class="muted" style="font-size:13px">Every planned cost. Paid items are filled in; log in-trip spending below and pick the matching line.</div>
+      <div id="ledger"></div>
     </div>
 
     <div class="card">
@@ -310,10 +331,6 @@
       <div class="muted" style="margin-top:6px">Our rough guide, not shop quotes. If something is well above these, look around the next corner first.</div>
     </details>
 
-    <details class="card">
-      <summary style="cursor:pointer"><h3 style="display:inline">Already paid before the trip</h3> <span class="muted" id="preTotal"></span></summary>
-      <table class="mini" id="preTable" style="margin-top:8px"></table>
-    </details>
   </section>
 
   <!-- EAT & SAY -->
@@ -684,13 +701,51 @@ const APPS = [
  ['!','Safety tips (JNTO)','Earthquake and weather alerts in English.']
 ];
 
-const CATS = [ // in-trip budget, pesos
- {k:'Food',b:100000},{k:'Transport & sights',b:40000},{k:'Shopping',b:100000},{k:'Other',b:15000}
+// Budget vs actual. plan/paid in pesos unless the key ends in Y (yen, converted at the current rate).
+// paid = already charged (fixed actual). Logged expenses add to a line when their category = the line id.
+const BUDGET = [
+ {g:'Before the trip', lines:[
+  {id:'flights', n:'Jetstar flights FL8I8C · 5 people, 20 kg bags, meals', plan:184454, paid:184453.87},
+  {id:'insure', n:'Travel insurance · TravelJoy Deluxe, all 5', plan:5255, paid:5255},
+  {id:'ttax', n:'PH travel tax · ₱1,620 × 4 (dual citizens)', plan:6480},
+  {id:'esim', n:'eSIMs · 5 phones', plan:2500},
+  {id:'naia', n:'Home ↔ NAIA rides (Dec 10 & Dec 19)', plan:3000}]},
+ {g:'Hotels', lines:[
+  {id:'hotel1', n:'MIMARU Dec 10–15 · direct, non-refundable', plan:135697, paid:135697.12},
+  {id:'hotel2', n:'MIMARU Dec 15–18 · Trip.com, charged Dec 5', plan:91435, paid:91434.69, due:'2026-12-05'},
+  {id:'htax', n:'Osaka accommodation tax at check-in (est.)', planY:16000}]},
+ {g:'Getting around Japan', lines:[
+  {id:'pickup', n:'KIX → hotel van Dec 11 · Trip.com', plan:5044, paid:5044.01},
+  {id:'dropoff', n:'Hotel → KIX Dec 18 · to book', planY:16000},
+  {id:'trains', n:'Trains · ICOCA top-ups, all week', planY:45000},
+  {id:'sagano', n:'Sagano Romantic Train Dec 15', planY:3960, paidY:3960}]},
+ {g:'USJ · Dec 14', lines:[
+  {id:'usjpass', n:'Studio Pass × 5 · Klook', plan:18560, paid:18560.2},
+  {id:'usjexp', n:'Express Pass 8 × 5 + flexible cancel · Klook', plan:77495, paid:77494.8},
+  {id:'usjfood', n:'Park food · Kinopio\'s, snacks', planY:30000},
+  {id:'usjmerch', n:'USJ merch', planY:20000}]},
+ {g:'Booked meals & experiences', lines:[
+  {id:'yakiniku', n:'Dec 11 · Yakiniku M dinner', planY:65000},
+  {id:'cruise', n:'Dec 12 · NIGHTSTREAM cruise', planY:18500, paidY:18500},
+  {id:'kaniyoshi', n:'Dec 13 · Kaniyoshi crab dinner', planY:55000},
+  {id:'yudofu', n:'Dec 15 · Yudofu Sagano lunch', planY:27500},
+  {id:'genkichi', n:'Dec 16 · Kobe Beef Genkichi dinner', planY:80000},
+  {id:'bamboo', n:'Dec 17 · Bamboo dinner', planY:15000}]},
+ {g:'Everyday food', lines:[
+  {id:'bfast', n:'Breakfasts · konbini, Komeda, Kuromon', planY:35000},
+  {id:'lunch', n:'Lunches · ramen, kushikatsu, okonomiyaki', planY:45000},
+  {id:'dinner', n:'Casual dinners · Dec 12, 15, 18', planY:30000},
+  {id:'snacks', n:'Snacks, drinks, coffee', planY:25000}]},
+ {g:'Sights', lines:[
+  {id:'sights', n:'Entry fees · Umeda Sky, castle, Harukas, temples, Kitano, Tōdai-ji, deer crackers', planY:40000}]},
+ {g:'Shopping', lines:[
+  {id:'souv', n:'Souvenirs & food gifts', planY:80000},
+  {id:'kids', n:'Kids\' spending money · ¥15,000 × 3', planY:45000},
+  {id:'clothes', n:'Clothes · Amerikamura, Uniqlo, GU', planY:60000}]},
+ {g:'Buffer', lines:[
+  {id:'misc', n:'Misc & emergencies (anything else)', plan:15000}]}
 ];
-const PREPAID = [
- ['Jetstar flights',190000],['MIMARU Dec 10–15 (charged Nov 30)',150403],['MIMARU Dec 15–18 (charged Dec 5)',91435],
- ['Airport pickup Dec 11 (Trip.com)',5044],['Sagano Romantic Train Dec 15 (¥3,960)',1580],['USJ Studio Pass',18560],['USJ Express Pass 8 (add amount)',0]
-];
+const LEGACY_CAT = {'Food':'snacks','Transport & sights':'trains','Shopping':'souv','Other':'misc'};
 
 /* ========= STATE ========= */
 const LS = 'kc26';
@@ -699,6 +754,8 @@ function load(){ try{ return JSON.parse(localStorage.getItem(LS)); }catch(e){ re
 function save(){ try{ localStorage.setItem(LS, JSON.stringify(S)); }catch(e){} }
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const slug = s => s.toLowerCase().replace(/[^a-z0-9]+/g,'-').slice(0,60);
+const to12 = str => String(str).replace(/\b([01]?\d|2[0-3]):([0-5]\d)\b(?!\s?(?:AM|PM|am|pm))/g, (m,h,mm) => { h=+h; const ap = h>=12 ? 'PM' : 'AM'; const h12 = h%12 || 12; return h12 + ':' + mm + ' ' + ap; });
+const T = x => esc(to12(x));
 const peso = n => '₱' + Math.round(n).toLocaleString('en-PH');
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2,6);
 const apiReady = () => API_URL.indexOf('http') === 0;
@@ -792,15 +849,15 @@ function renderPlan(){
     const n = Number(day.d.slice(8));
     return '<details class="card day' + (isToday?' today':'') + '"' + (isToday?' open':'') + '>' +
       '<summary><div class="date"><b>' + n + '</b><small>Dec · ' + day.dow + '</small></div>' +
-      '<div><div class="dtitle">' + esc(day.title) + '</div>' + (isToday?'<span class="pill">Today</span>':'') + '</div>' + (wxFor(day) ? wxChip(day) + '<span class="chev" style="margin-left:6px">›</span>' : '<span class="chev">›</span>') + '</summary>' +
+      '<div><div class="dtitle">' + T(day.title) + '</div>' + (isToday?'<span class="pill">Today</span>':'') + '</div>' + (wxFor(day) ? wxChip(day) + '<span class="chev" style="margin-left:6px">›</span>' : '<span class="chev">›</span>') + '</summary>' +
       '<div class="items">' + day.items.map(it =>
-        '<div class="it"><div class="t">' + esc(it[0]) + '</div><div>' + esc(it[1]) +
-        (it[2] ? ' <a class="map" target="_blank" rel="noopener" href="' + M(it[2]) + '">Map</a>' : '') + (it[3] ? it[3].map(l => ' <a class="map" style="background:#fbf3df;color:#8a6a2f;border-color:#e6d3a8" target="_blank" rel="noopener" href="https://drive.google.com/file/d/' + encodeURIComponent(l[1]) + '/view">🎫 ' + esc(l[0]) + '</a>').join('') : '') + '</div></div>'
+        '<div class="it"><div class="t">' + T(it[0]) + '</div><div>' + T(it[1]) +
+        (it[2] ? ' <a class="map" target="_blank" rel="noopener" href="' + M(it[2]) + '">Map</a>' : '') + (it[3] ? it[3].map(l => ' <a class="map" style="background:#fbf3df;color:#8a6a2f;border-color:#e6d3a8" target="_blank" rel="noopener" href="https://drive.google.com/file/d/' + encodeURIComponent(l[1]) + '/view">🎫 ' + T(l[0]) + '</a>').join('') : '') + '</div></div>'
       ).join('') +
       (day.tips ? '<div class="ride" style="background:#f2efe2"><div class="rh" style="color:var(--olive)">Shop smart · save smart</div>' + day.tips.map(t =>
-        '<div class="leg"><span class="m">💡</span><div>' + esc(t) + '</div></div>').join('') + '</div>' : '') +
+        '<div class="leg"><span class="m">💡</span><div>' + T(t) + '</div></div>').join('') + '</div>' : '') +
       (day.go ? '<div class="ride"><div class="rh">Getting around</div>' + day.go.map(g =>
-        '<div class="leg"><span class="m">' + g[0] + '</span><div>' + esc(g[1]) + '<small>' + esc(g[2]) + '</small></div></div>').join('') + '</div>' : '') +
+        '<div class="leg"><span class="m">' + g[0] + '</span><div>' + T(g[1]) + '<small>' + T(g[2]) + '</small></div></div>').join('') + '</div>' : '') +
       '</div></details>';
   }).join('');
 }
@@ -840,7 +897,7 @@ function renderBook(errMsg){
   if(S.pin && S.bookings){
     w.innerHTML = S.bookings.map(b =>
       '<div class="card"><span class="pill">' + esc(b.type) + '</span><h3 style="margin-top:6px">' + esc(b.title) + '</h3>' +
-      '<div style="margin-top:6px">' + b.lines.map(l => '<div class="muted" style="color:var(--ink);padding:3px 0">' + (/^https:\/\/\S+$/.test(l) ? '<a href="' + esc(l) + '" target="_blank" rel="noopener" style="color:var(--gold);font-weight:600">Open ↗</a>' : esc(l)) + '</div>').join('') + '</div></div>'
+      '<div style="margin-top:6px">' + b.lines.map(l => '<div class="muted" style="color:var(--ink);padding:3px 0">' + (/^https:\/\/\S+$/.test(l) ? '<a href="' + esc(l) + '" target="_blank" rel="noopener" style="color:var(--gold);font-weight:600">Open ↗</a>' : T(l)) + '</div>').join('') + '</div></div>'
     ).join('') + '<button class="btn ghost" id="lock">Lock this phone</button>';
     document.getElementById('lock').onclick = () => { S.pin=''; S.bookings=null; save(); renderBook(); pull(); };
     return;
@@ -900,32 +957,46 @@ document.getElementById('packNew').onkeydown = e => { if(e.key==='Enter') addPac
 
 /* ========= SPEND ========= */
 const toPHP = x => x.cur==='JPY' ? x.amt * (S.rate||0.40) : x.amt;
-document.getElementById('cat').innerHTML = CATS.map(c=>'<option>'+c.k+'</option>').join('');
+document.getElementById('cat').innerHTML = BUDGET.map(g => '<optgroup label="' + esc(g.g) + '">' + g.lines.map(l => '<option value="' + l.id + '">' + esc(l.n.split(' · ')[0]) + '</option>').join('') + '</optgroup>').join('');
+const LINE = {}; BUDGET.forEach(g => g.lines.forEach(l => LINE[l.id] = l));
+const lineOf = x => LINE[x.cat] ? x.cat : (LEGACY_CAT[x.cat] || 'misc');
+const planOf = l => l.plan != null ? l.plan : l.planY * (S.rate||0.40);
+const paidOf = l => l.paid != null ? l.paid : (l.paidY != null ? l.paidY * (S.rate||0.40) : 0);
 document.getElementById('who').innerHTML = '<option value="">Paid by…</option>' + PEOPLE.map(p=>'<option>'+p+'</option>').join('');
 function renderSpend(){
   if(document.activeElement !== document.getElementById('rate')) document.getElementById('rate').value = S.rate || 0.40;
   document.querySelectorAll('#cur button').forEach(b => b.classList.toggle('on', b.dataset.c===S.cur));
-
-  const total = S.expenses.reduce((a,x)=>a+toPHP(x),0);
-  const budget = CATS.reduce((a,c)=>a+c.b,0);
-  document.getElementById('spentTotal').textContent = peso(total);
-  document.getElementById('spentVs').textContent = 'of ' + peso(budget) + ' in-trip budget · ' + peso(Math.max(0,budget-total)) + ' left';
-  document.getElementById('cats').innerHTML = CATS.map(c => {
-    const s = S.expenses.filter(x=>x.cat===c.k).reduce((a,x)=>a+toPHP(x),0), pct = Math.min(100, s/c.b*100);
-    return '<div class="cat"><div class="top"><span>' + c.k + '</span><span class="muted">' + peso(s) + ' / ' + peso(c.b) + '</span></div><div class="progress"><i class="' + (s>c.b?'over':'') + '" style="width:' + pct + '%"></i></div></div>';
+  const logged = {}; S.expenses.forEach(x => { const k = lineOf(x); logged[k] = (logged[k]||0) + toPHP(x); });
+  const today = jstDate();
+  let TB=0, TA=0;
+  document.getElementById('ledger').innerHTML = BUDGET.map((g,gi) => {
+    let gb=0, ga=0;
+    const rows = g.lines.map(l => {
+      const plan = planOf(l), fixed = (l.due && today < l.due) ? 0 : paidOf(l), act = fixed + (logged[l.id]||0), diff = Math.round(plan - act);
+      gb += plan; ga += act;
+      const paidNow = (l.paid!=null || l.paidY!=null) && !(l.due && today < l.due);
+      const st = paidNow ? '<span class="st paid">Paid</span>' : (l.due ? '<span class="st todo">Charged ' + new Date(l.due+'T00:00').toLocaleDateString('en-PH',{month:'short',day:'numeric'}) + '</span>' : (act>0 ? '<span class="st est">Spending</span>' : '<span class="st est">' + (/to book/.test(l.n)?'To book':'Planned') + '</span>'));
+      return '<div class="ln"><span class="nm">' + esc(l.n) + '</span>' + st +
+        '<div class="nums"><span><b>Budget</b>' + peso(plan) + (l.planY?'<small class="muted"> ¥' + l.planY.toLocaleString() + '</small>':'') + '</span><span><b>Actual</b>' + (act ? peso(act) : '—') + '</span><span><b>' + (diff<0?'Over':'Left') + '</b><em class="' + (diff<0?'neg':'pos') + '" style="font-style:normal">' + (act ? peso(Math.abs(diff)) : '—') + '</em></span></div></div>';
+    }).join('');
+    TB += gb; TA += ga;
+    return '<details class="lg"' + (gi<2?' open':'') + '><summary><span>' + esc(g.g) + '</span><small>' + peso(ga) + ' of ' + peso(gb) + '</small></summary>' + rows + '</details>';
   }).join('');
+  document.getElementById('finBudget').textContent = peso(TB);
+  document.getElementById('finActual').textContent = peso(TA);
+  document.getElementById('finLeft').textContent = peso(TB-TA);
+  const bar = document.getElementById('finBar'); bar.style.width = Math.min(100, TA/TB*100) + '%'; bar.classList.toggle('over', TA>TB);
+  const inTrip = S.expenses.reduce((a,x)=>a+toPHP(x),0);
+  document.getElementById('finNote').textContent = 'Spent in Japan so far: ' + peso(inTrip) + ' · Yen lines use ¥1 = ₱' + (S.rate||0.40) + ' (change the rate below).';
 
   const list = S.expenses.slice().sort((a,b)=>b.ts-a.ts);
   document.getElementById('expList').innerHTML = list.length ? list.map(x =>
-    '<div class="exp"><div><div style="color:var(--ink)">' + esc(x.note || x.cat) + '</div><div class="muted" style="font-size:12px">' + esc(x.cat) + (x.who?' · '+esc(x.who):'') + ' · ' + new Date(x.ts).toLocaleDateString('en-PH',{month:'short',day:'numeric'}) + '</div></div>' +
+    '<div class="exp"><div><div style="color:var(--ink)">' + esc(x.note || LINE[lineOf(x)].n.split(' · ')[0]) + '</div><div class="muted" style="font-size:12px">' + esc(LINE[lineOf(x)].n.split(' · ')[0]) + (x.who?' · '+esc(x.who):'') + ' · ' + new Date(x.ts).toLocaleDateString('en-PH',{month:'short',day:'numeric'}) + '</div></div>' +
     '<div class="amt">' + (x.cur==='JPY' ? '¥'+Number(x.amt).toLocaleString() : peso(x.amt)) + (x.cur==='JPY' ? '<small>' + peso(toPHP(x)) + '</small>' : '') + '</div>' +
     '<button class="x" data-del="' + x.id + '" aria-label="Delete">×</button></div>'
   ).join('') : 'Nothing logged yet.';
-
-  const pre = PREPAID.reduce((a,p)=>a+p[1],0);
-  document.getElementById('preTotal').textContent = '· ' + peso(pre);
-  document.getElementById('preTable').innerHTML = PREPAID.map(p => '<tr><td>' + peso(p[1]) + '</td><td>' + esc(p[0]) + '</td></tr>').join('');
 }
+
 document.getElementById('cur').onclick = e => { const b = e.target.closest('button'); if(b){ S.cur = b.dataset.c; save(); renderSpend(); } };
 document.getElementById('addExp').onclick = () => {
   const a = parseFloat(document.getElementById('amt').value);
@@ -975,7 +1046,7 @@ function renderAll(){ renderPlan(); renderWx(); renderPack(); renderSpend(); ren
 renderCount(); renderAll(); renderBook(); pull(); loadWx();
 setInterval(renderCount, 60000);
 window.addEventListener('online', () => { flush(); pull(); });
-const BUILD = '2026-12-04g';
+const BUILD = '2026-12-04i';
 async function checkUpdate(){
   try{
     const t = await (await fetch(location.pathname + '?v=' + Date.now(), {cache:'no-store'})).text();
