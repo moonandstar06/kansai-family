@@ -661,7 +661,7 @@ const DAYS = [
 ];
 
 const PACK_BASE = {
- 'To do':['Isaiah: exit clearance (ECC) at the Bureau of Immigration, in person, by Dec 7','URGENT: fund the Visa debit ending 3731 TODAY — Trip.com charges ₱91,435 on Dec 5 for MIMARU Dec 15–18','Book Yudofu Sagano lunch Dec 15, 12:00, 5 people (075-871-6946)','Check the Sagano train time on the e-ticket (hop2.fun link)','Check Jetstar FL8I8C: are checked bags on the booking? Add online if not','Ask MIMARU to keep us in the same suite Dec 10–18','Upgrade the Dec 11 pickup to a van that fits 5 bags (Trip.com chat)','Book the Dec 18 airport van for ~17:45','eSIMs for 5 phones','eTravel for all 5 (Dec 8–10)','Travel tax ₱1,620 each for the dual citizens (eGov PH app)','Visit Japan Web QR code for each person','Jetstar check-in (online from Dec 9, 2:40 AM, or at the airport)','Save Klook, hotel and flight vouchers offline','Some yen in cash'],
+ 'To do':['Isaiah: exit clearance (ECC) at the Bureau of Immigration, in person, by Dec 7','URGENT: fund the Visa debit ending 3731 TODAY — Trip.com charges ₱91,435 on Dec 5 for MIMARU Dec 15–18','Book Yudofu Sagano lunch Dec 15, 12:00, 5 people (075-871-6946)','Check the Sagano train time on the e-ticket (hop2.fun link)','Check Jetstar FL8I8C: are checked bags on the booking? Add online if not','Ask MIMARU to keep us in the same suite Dec 10–18','Upgrade the Dec 11 pickup to a van that fits 5 bags (Trip.com chat)','Book the Dec 18 airport van for ~17:45','eSIMs for 5 phones','eTravel for all 5 (Dec 8–10)','Travel tax: check Jetstar Manage Booking → receipt for a "Philippine Travel Tax" line. If it is not there, pay ₱1,620 each for the 4 dual citizens (TIEZA online or at NAIA)','Visit Japan Web QR code for each person','Jetstar check-in (online from Dec 9, 2:40 AM, or at the airport)','Save Klook, hotel and flight vouchers offline','Some yen in cash'],
  Shared:['Passports — PH + US for the dual citizens','Isaiah: US passport, ECC, birth certificate','Hotel + ryokan confirmations (screenshots)','Klook USJ vouchers saved offline','Travel insurance details','Credit cards + some yen cash','eSIM or pocket WiFi','Power banks (carry-on only)','Medicines + first-aid','Foldable shopping bags','Compact umbrella'],
  _each:['Warm coat (Osaka ~3–10°C)','Thermal tops / heattech','Scarf, gloves, beanie','Comfortable walking shoes','Warm socks','Phone + charger','Toiletries','Daypack','Room for shopping in luggage']
 };
@@ -707,7 +707,7 @@ const BUDGET = [
  {g:'Before the trip', lines:[
   {id:'flights', n:'Jetstar flights FL8I8C · 5 people, 20 kg bags, meals', plan:184454, paid:184453.87},
   {id:'insure', n:'Travel insurance · TravelJoy Deluxe, all 5', plan:5255, paid:5255},
-  {id:'ttax', n:'PH travel tax · ₱1,620 × 4 (dual citizens)', plan:6480},
+  {id:'ttax', n:'PH travel tax · ₱1,620 × 4 (dual citizens) · check if it was in the Jetstar fare', plan:6480},
   {id:'esim', n:'eSIMs · 5 phones', plan:2500},
   {id:'naia', n:'Home ↔ NAIA rides (Dec 10 & Dec 19)', plan:3000}]},
  {g:'Hotels', lines:[
@@ -1046,7 +1046,7 @@ function renderAll(){ renderPlan(); renderWx(); renderPack(); renderSpend(); ren
 renderCount(); renderAll(); renderBook(); pull(); loadWx();
 setInterval(renderCount, 60000);
 window.addEventListener('online', () => { flush(); pull(); });
-const BUILD = '2026-12-04i';
+const BUILD = '2026-12-04j';
 async function checkUpdate(){
   try{
     const t = await (await fetch(location.pathname + '?v=' + Date.now(), {cache:'no-store'})).text();
