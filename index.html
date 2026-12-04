@@ -166,7 +166,8 @@
   .leg small{display:block;color:var(--muted);font-size:13px}
 
   /* Weather */
-  .wx{flex:none;font-size:13px;color:var(--navy);background:#f6f1e7;border-radius:999px;padding:3px 9px;white-space:nowrap;font-variant-numeric:tabular-nums}
+  .wx{flex:none;font-size:13px;text-align:center;line-height:1.25;color:var(--navy);background:#f6f1e7;border-radius:999px;padding:3px 9px;white-space:nowrap;font-variant-numeric:tabular-nums}
+  .wx small{font-size:11px;color:var(--muted)}
   .wxrow{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px dashed var(--line);font-size:14px}
   .wxrow:last-child{border-bottom:0}
 </style>
@@ -212,15 +213,15 @@
     <div class="card">
       <h3>Airport pickup · Fri Dec 11</h3>
       <table class="mini" style="margin-top:6px">
-        <tr><td>07:50</td><td>Driver waits at the KIX Terminal 1 arrivals exit with a sign: <b>Charisma/DELA CRUZ 8310</b></td></tr>
-        <tr><td>Car</td><td>Premium 6-seater to MIMARU (Trip.com). Driver details arrive by 05:50 that morning in the Trip.com app.</td></tr>
+        <tr><td>7:50 AM</td><td>Driver waits at the KIX Terminal 1 arrivals exit with a sign: <b>Charisma/DELA CRUZ 8310</b></td></tr>
+        <tr><td>Car</td><td>Premium 6-seater to MIMARU (Trip.com). Driver details arrive by 5:50 AM that morning in the Trip.com app.</td></tr>
         <tr><td>Help</td><td>Trip.com app chat, or the provider at +86 165 3910 0000</td></tr>
       </table>
     </div>
 
     <div class="card">
       <h3>Weather</h3>
-      <div class="muted">December averages: Osaka 12° / 5°C, Kyoto 11° / 3°C. Mostly dry and crisp; evenings in Arashiyama and Nara feel colder. Live forecasts appear on each day below once they're within 16 days.</div>
+      <div class="muted">December averages: Osaka 12°/5°C (54°/41°F), Kyoto 11°/3°C (52°/37°F). Mostly dry and crisp; evenings in Arashiyama and Nara feel colder. Live forecasts appear on each day below once they're within 16 days.</div>
       <div id="wxNow" style="margin-top:8px"></div>
     </div>
 
@@ -499,7 +500,7 @@ const DAYS = [
   ["15:00", "Print backups: Studio Pass, Express Pass, hotel confirmations, Isaiah's ECC. Put passports in one pouch with Mom."],
   ["16:00", "Charge everything: phones, power banks. Download the Drive folder offline + Google Maps offline area for Osaka."],
   ["18:30", "Early dinner at home — a real meal, the next one is in Japan."],
-  ["20:00", "Showers, comfy clothes for the plane (layers + jacket: Osaka is ~5–10°C in the morning)."],
+  ["20:00", "Showers, comfy clothes for the plane (layers + jacket: Osaka is ~5–10°C / 41–50°F in the morning)."],
   ["21:30", "Nap 1 hour if possible."],
   ["22:30", "Leave Alabang for NAIA Terminal 3 (7-seater van or 2 Grabs, ~40–60 min at night)."],
   ["23:30", "Arrive T3 Departures. Pay travel tax (dual citizens, if not paid online) → Jetstar counter → immigration. PH passports at immigration for dual citizens; Isaiah shows US passport + ECC.", "", [["Flights", "1T8H5MpTJ_B1M28q0C6Ng6iVVFkta5pxL"], ["Insurance", "11cIsjhy2s1fdP0A7S-WTfdiDiGYnH14e"]]] ]},
@@ -663,7 +664,7 @@ const DAYS = [
 const PACK_BASE = {
  'To do':['Isaiah: exit clearance (ECC) at the Bureau of Immigration, in person, by Dec 7','URGENT: fund the Visa debit ending 3731 TODAY — Trip.com charges ₱91,435 on Dec 5 for MIMARU Dec 15–18','Book Yudofu Sagano lunch Dec 15, 12:00, 5 people (075-871-6946)','Check the Sagano train time on the e-ticket (hop2.fun link)','Check Jetstar FL8I8C: are checked bags on the booking? Add online if not','Ask MIMARU to keep us in the same suite Dec 10–18','Upgrade the Dec 11 pickup to a van that fits 5 bags (Trip.com chat)','Book the Dec 18 airport van for ~17:45','eSIMs for 5 phones','eTravel for all 5 (Dec 8–10)','Travel tax: check Jetstar Manage Booking → receipt for a "Philippine Travel Tax" line. If it is not there, pay ₱1,620 each for the 4 dual citizens (TIEZA online or at NAIA)','Visit Japan Web QR code for each person','Jetstar check-in (online from Dec 9, 2:40 AM, or at the airport)','Save Klook, hotel and flight vouchers offline','Some yen in cash'],
  Shared:['Passports — PH + US for the dual citizens','Isaiah: US passport, ECC, birth certificate','Hotel + ryokan confirmations (screenshots)','Klook USJ vouchers saved offline','Travel insurance details','Credit cards + some yen cash','eSIM or pocket WiFi','Power banks (carry-on only)','Medicines + first-aid','Foldable shopping bags','Compact umbrella'],
- _each:['Warm coat (Osaka ~3–10°C)','Thermal tops / heattech','Scarf, gloves, beanie','Comfortable walking shoes','Warm socks','Phone + charger','Toiletries','Daypack','Room for shopping in luggage']
+ _each:['Warm coat (Osaka ~3–10°C / 37–50°F)','Thermal tops / heattech','Scarf, gloves, beanie','Comfortable walking shoes','Warm socks','Phone + charger','Toiletries','Daypack','Room for shopping in luggage']
 };
 const PACK_TABS = ['To do','Shared'].concat(PEOPLE);
 
@@ -792,6 +793,8 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>'
 const slug = s => s.toLowerCase().replace(/[^a-z0-9]+/g,'-').slice(0,60);
 const to12 = str => String(str).replace(/\b([01]?\d|2[0-3]):([0-5]\d)\b(?!\s?(?:AM|PM|am|pm))/g, (m,h,mm) => { h=+h; const ap = h>=12 ? 'PM' : 'AM'; const h12 = h%12 || 12; return h12 + ':' + mm + ' ' + ap; });
 const T = x => esc(to12(x));
+const F = c => Math.round(c*9/5+32);
+const CF = (hi,lo) => Math.round(hi) + '°/' + Math.round(lo) + '°C · ' + F(hi) + '°/' + F(lo) + '°F';
 const peso = n => '₱' + Math.round(n).toLocaleString('en-PH');
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2,6);
 const apiReady = () => API_URL.indexOf('http') === 0;
@@ -904,13 +907,13 @@ function wxIcon(c){ return c===0?'☀️':c<=2?'🌤':c===3?'☁️':c<=48?'🌫
 function wxFor(day){ return S.wx && S.wx.data && S.wx.data[day.city] && S.wx.data[day.city][day.d]; }
 function wxChip(day){
   const w = wxFor(day);
-  return w ? '<span class="wx" style="margin-left:auto">' + wxIcon(w.c) + ' ' + Math.round(w.hi) + '° / ' + Math.round(w.lo) + '°</span>' : '';
+  return w ? '<span class="wx" style="margin-left:auto">' + wxIcon(w.c) + ' ' + Math.round(w.hi) + '°/' + Math.round(w.lo) + '°C<br><small>' + F(w.hi) + '°/' + F(w.lo) + '°F</small></span>' : '';
 }
 function renderWx(){
   const el = document.getElementById('wxNow'); if(!el) return;
   const rows = DAYS.filter(d => d.d >= '2026-12-11').map(d => ({d, w: wxFor(d)})).filter(r => r.w);
   if(!rows.length){ el.innerHTML = '<div class="muted" style="font-size:13px">Forecasts reach 16 days ahead, so trip days fill in as we get closer.</div>'; return; }
-  el.innerHTML = rows.map(r => '<div class="wxrow"><span>' + r.d.dow + ' ' + Number(r.d.d.slice(8)) + ' · ' + r.d.city + '</span><span>' + wxIcon(r.w.c) + ' ' + Math.round(r.w.hi) + '° / ' + Math.round(r.w.lo) + '°C' + (r.w.p!=null ? ' · ' + r.w.p + '% rain' : '') + '</span></div>').join('') +
+  el.innerHTML = rows.map(r => '<div class="wxrow"><span>' + r.d.dow + ' ' + Number(r.d.d.slice(8)) + ' · ' + r.d.city + '</span><span>' + wxIcon(r.w.c) + ' ' + CF(r.w.hi,r.w.lo) + (r.w.p!=null ? ' · ' + r.w.p + '% rain' : '') + '</span></div>').join('') +
     '<div class="muted" style="font-size:12px;margin-top:4px">More days fill in as the trip gets closer · Open-Meteo · updated ' + new Date(S.wx.ts).toLocaleString('en-PH',{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}) + '</div>';
 }
 async function loadWx(){
@@ -1082,7 +1085,7 @@ function renderAll(){ renderPlan(); renderWx(); renderPack(); renderSpend(); ren
 renderCount(); renderAll(); renderBook(); pull(); loadWx();
 setInterval(renderCount, 60000);
 window.addEventListener('online', () => { flush(); pull(); });
-const BUILD = '2026-12-04k';
+const BUILD = '2026-12-04m';
 async function checkUpdate(){
   try{
     const t = await (await fetch(location.pathname + '?v=' + Date.now(), {cache:'no-store'})).text();
