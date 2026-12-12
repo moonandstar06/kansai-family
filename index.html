@@ -894,6 +894,7 @@ const SEED_EXP = [
  {id:'r1211g', ts:Date.parse('2026-12-11T22:00:00+09:00'), amt:10730, cur:'JPY', cat:'misc', who:'Mommy Chari', note:'"Card Payment" · $66.70 · what was this?'},
  {id:'r1212a', ts:Date.parse('2026-12-12T09:30:00+09:00'), amt:4360,  cur:'JPY', cat:'f120', who:'Mommy Chari', note:'Komeda\'s Coffee · morning set'},
  {id:'r1212b', ts:Date.parse('2026-12-12T12:00:00+09:00'), amt:22000, cur:'JPY', cat:'shIsaiah', who:'Mommy Chari', note:'Nintendo Osaka · tote, tee, Mario Kart sweatshirt, Pikmin ×2, sticker, choco eggs · split by person later'},
+ {id:'r1212d', ts:Date.parse('2026-12-12T13:00:00+09:00'), amt:3000, cur:'JPY', cat:'f121', who:'Mommy Chari', note:'Umeda food hall lunch · cash · approx.'},
  {id:'r1212c', ts:Date.parse('2026-12-12T14:00:00+09:00'), amt:45892, cur:'JPY', cat:'shHeaven', who:'Mommy Chari', note:'Umeda Loft · tax refund ~¥4,170 at KIX (keep items sealed) · split by person later'}
 ];
 function seedExpenses(){
@@ -1178,7 +1179,7 @@ function renderAll(){ renderPlan(); renderWx(); renderPack(); renderSpend(); ren
 renderCount(); renderAll(); renderBook(); pull().then(seedExpenses, seedExpenses); loadWx();
 setInterval(renderCount, 60000);
 window.addEventListener('online', () => { flush(); pull(); });
-const BUILD = '2026-12-12e';
+const BUILD = '2026-12-12f';
 async function checkUpdate(){
   try{
     const t = await (await fetch(location.pathname + '?v=' + Date.now(), {cache:'no-store'})).text();
