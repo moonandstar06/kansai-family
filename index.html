@@ -764,8 +764,8 @@ const BUDGET = [
   {id:'nara', n:'Dec 17 · Tōdai-ji + deer crackers', planY:5000}]},
  {g:'Food · Dec 11 Fri', lines:[
   {id:'f110', n:'Breakfast · konbini in the suite', planY:3500},
-  {id:'f111', n:'Lunch · Ichiran ramen, Dotonbori', planY:7000},
-  {id:'f112', n:'Dinner · Yakiniku M · Special course ¥11,000 pp + drinks', planY:60000},
+  {id:'f111', n:'Lunch · ramen', planY:7000},
+  {id:'f112', n:'Dinner · Day 1 restaurant (changed from Yakiniku M)', planY:60000},
   {id:'f113', n:'Snacks & drinks · takoyaki, konbini, water', planY:4000}]},
  {g:'Food · Dec 12 Sat', lines:[
   {id:'f120', n:'Breakfast · Komeda\'s morning set', planY:4000},
@@ -877,7 +877,7 @@ async function pull(){
 }
 function applyLocal(op){
   if(op.action==='check'){ if(op.value) S.checks[op.key]=true; else delete S.checks[op.key]; }
-  if(op.action==='addExpense' && !S.expenses.some(x=>x.id===op.exp.id)) S.expenses.push(op.exp);
+  if(op.action==='addExpense'){ const i = S.expenses.findIndex(x=>x.id===op.exp.id); if(i<0) S.expenses.push(op.exp); else S.expenses[i] = op.exp; }
   if(op.action==='delExpense') S.expenses = S.expenses.filter(x=>x.id!==op.id);
   if(op.action==='addItem' && !S.items.some(x=>x.id===op.item.id)) S.items.push(op.item);
   if(op.action==='delItem'){ S.items = S.items.filter(x=>x.id!==op.id); delete S.checks['item:'+op.id]; }
@@ -900,6 +900,21 @@ const SEED_EXP = [
  {id:'r1212d', ts:Date.parse('2026-12-12T13:00:00+09:00'), amt:3000, cur:'JPY', cat:'f121', who:'Mommy Chari', note:'Umeda food hall lunch · cash · approx.'},
  {id:'r1212c', ts:Date.parse('2026-12-12T14:00:00+09:00'), amt:45892, cur:'JPY', cat:'shHeaven', who:'Mommy Chari', note:'Umeda Loft · tax refund ~¥4,170 at KIX (keep items sealed) · split by person later'}
 ];
+
+const FIX_EXP = [
+ {id:'r1211e', cat:'f111', note:'Ramen lunch · Fushimi Sakagura (Rakuten Pay) · $42.68'},
+ {id:'r1211f', cat:'f112', note:'Day 1 dinner · restaurant via Square · $128.17'}
+];
+function fixExpenses(){
+  let done = []; try{ done = JSON.parse(localStorage.getItem('kc_fixed')||'[]'); }catch(e){}
+  FIX_EXP.forEach(f => {
+    const k = f.id + ':' + f.cat; if(done.includes(k)) return;
+    const x = S.expenses.find(y=>y.id===f.id);
+    if(x && (x.cat!==f.cat || x.note!==f.note)) act({action:'addExpense', exp:Object.assign({}, x, {cat:f.cat, note:f.note})});
+    if(x) done.push(k);
+  });
+  try{ localStorage.setItem('kc_fixed', JSON.stringify(done)); }catch(e){}
+}
 function seedExpenses(){
   let done = []; try{ done = JSON.parse(localStorage.getItem('kc_seeded')||'[]'); }catch(e){}
   SEED_EXP.forEach(x => {
@@ -1179,10 +1194,10 @@ document.getElementById('nav').onclick = e => {
 })();
 
 function renderAll(){ renderPlan(); renderWx(); renderPack(); renderSpend(); renderEat(); }
-renderCount(); renderAll(); renderBook(); pull().then(seedExpenses, seedExpenses); loadWx();
+renderCount(); renderAll(); renderBook(); pull().then(()=>{seedExpenses(); fixExpenses();}, ()=>{seedExpenses(); fixExpenses();}); loadWx();
 setInterval(renderCount, 60000);
 window.addEventListener('online', () => { flush(); pull(); });
-const BUILD = '2026-12-12j';
+const BUILD = '2026-12-12k';
 async function checkUpdate(){
   try{
     const t = await (await fetch(location.pathname + '?v=' + Date.now(), {cache:'no-store'})).text();
