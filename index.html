@@ -170,6 +170,23 @@
   .wx small{font-size:11px;color:var(--muted)}
   .wxrow{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px dashed var(--line);font-size:14px}
   .wxrow:last-child{border-bottom:0}
+
+  .fab{position:fixed;right:16px;bottom:calc(env(safe-area-inset-bottom) + 76px);z-index:40;border:0;border-radius:28px;background:var(--gold);color:#fff;font-weight:700;font-size:16px;padding:14px 18px;box-shadow:0 6px 18px rgba(22,33,58,.3);cursor:pointer}
+  .qs-bg{position:fixed;inset:0;background:rgba(15,24,48,.45);z-index:50;display:none}
+  .qs-bg.on{display:block}
+  .qs{position:fixed;left:0;right:0;bottom:0;z-index:51;background:var(--card);border-radius:18px 18px 0 0;padding:16px 16px calc(env(safe-area-inset-bottom) + 16px);max-height:92vh;overflow:auto;transform:translateY(105%);transition:transform .2s}
+  .qs.on{transform:none}
+  .qs h3{margin:0 0 6px;font-family:var(--serif);color:var(--navy)}
+  .qs .yen{display:flex;align-items:center;gap:6px;font-size:34px;font-weight:700;color:var(--navy);border-bottom:2px solid var(--gold);margin:6px 0 12px}
+  .qs .yen input{border:0;background:none;font:inherit;color:inherit;width:100%;outline:none;padding:4px 0}
+  .qs .lab{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;margin:10px 0 6px}
+  .chips{display:flex;flex-wrap:wrap;gap:6px}
+  .chips button{border:1px solid var(--line);background:#fff;border-radius:18px;padding:8px 12px;font-size:14px;color:var(--ink);cursor:pointer}
+  .chips button.on{background:var(--navy);border-color:var(--navy);color:#fff}
+  .qs .save{width:100%;margin-top:14px;padding:14px;font-size:17px}
+  .qs .today{font-size:13px;color:var(--muted);margin-top:10px;text-align:center}
+  .toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 140px);transform:translateX(-50%);background:var(--navy);color:#fff;padding:10px 16px;border-radius:20px;font-size:14px;z-index:60;opacity:0;transition:opacity .2s;pointer-events:none}
+  .toast.on{opacity:1}
 </style>
 </head>
 <body class="landing">
@@ -359,6 +376,24 @@
 
 <div class="overlay" id="ov"><div class="jp" id="ovJp"></div><div class="ro" id="ovRo"></div><div class="muted" style="color:#c9c4b8;margin-top:30px">Tap to close</div></div>
 
+<button class="fab" id="fab" aria-label="Add expense">＋ ¥ Expense</button>
+<div class="qs-bg" id="qsBg"></div>
+<div class="qs" id="qs" role="dialog" aria-label="Add expense">
+  <h3>Add an expense</h3>
+  <div class="yen"><span>¥</span><input id="qAmt" type="number" inputmode="numeric" placeholder="0"></div>
+  <div class="lab">What for</div>
+  <div class="chips" id="qKind">
+    <button data-k="meal">🍽 Meal</button><button data-k="snack">🍡 Snack/drink</button><button data-k="shop">🛍 Shopping</button>
+    <button data-k="souv">🎁 Pasalubong</button><button data-k="usj">🍄 USJ merch</button><button data-k="train">🚃 Train/taxi</button><button data-k="other">✳️ Other</button>
+  </div>
+  <div class="lab" id="qWhoLab">Who paid</div>
+  <div class="chips" id="qWho"></div>
+  <div class="lab">Note (optional)</div>
+  <input id="qNote" placeholder="e.g. Kinopio's Cafe, sneakers" maxlength="60" style="width:100%">
+  <button class="btn gold save" id="qSave">Save</button>
+  <div class="today" id="qToday"></div>
+</div>
+<div class="toast" id="toast"></div>
 <nav id="nav">
   <button data-t="plan" class="on"><span class="i">🗓</span>Plan</button>
   <button data-t="book"><span class="i">🎫</span>Bookings</button>
@@ -1099,11 +1134,51 @@ document.getElementById('nav').onclick = e => {
   window.scrollTo(0,0);
 };
 
+
+/* ========= QUICK ADD (floating button, every tab) ========= */
+(function(){
+  const NAMES = {Chari:'Mommy Chari', Sherwin:'Tatay Sher', Artaj:'Artaj', Heaven:'Heaven', Isaiah:'Isaiah'};
+  const SHOP = {Chari:'shChari', Sherwin:'shSherwin', Artaj:'shArtaj', Heaven:'shHeaven', Isaiah:'shIsaiah'};
+  let kind = 'meal', who = '';
+  try{ who = localStorage.getItem('kc_who') || ''; }catch(e){}
+  const $ = id => document.getElementById(id);
+  $('qWho').innerHTML = PEOPLE.map(p => '<button data-p="'+p+'">'+NAMES[p]+'</button>').join('');
+  function dayKey(){ const d = jstDate(); return (d >= '2026-12-11' && d <= '2026-12-18') ? 'f1' + d.slice(-1) : null; }
+  function catFor(){
+    const dk = dayKey(), h = new Date(Date.now()+9*3600e3).getUTCHours();
+    if(kind==='meal') return dk ? dk + (h < 11 ? '0' : h < 16 ? '1' : '2') : 'misc';
+    if(kind==='snack') return dk ? dk + '3' : 'misc';
+    if(kind==='shop') return SHOP[who] || 'shChari';
+    return {souv:'souv', usj:'shUSJ', train:'trains', other:'misc'}[kind];
+  }
+  function paint(){
+    document.querySelectorAll('#qKind button').forEach(b => b.classList.toggle('on', b.dataset.k===kind));
+    document.querySelectorAll('#qWho button').forEach(b => b.classList.toggle('on', b.dataset.p===who));
+    $('qWhoLab').textContent = kind==='shop' ? 'Whose shopping' : 'Who paid';
+    const t = jstDate(), tot = S.expenses.filter(x => new Date(x.ts+9*3600e3).toISOString().slice(0,10)===t && x.cur==='JPY').reduce((a,x)=>a+Number(x.amt),0);
+    $('qToday').textContent = 'Today so far: ¥' + tot.toLocaleString() + ' · goes to "' + LINE[catFor()].n.split(' · ')[0] + '"';
+  }
+  function open(){ $('qs').classList.add('on'); $('qsBg').classList.add('on'); paint(); setTimeout(()=>$('qAmt').focus(), 200); }
+  function close(){ $('qs').classList.remove('on'); $('qsBg').classList.remove('on'); $('qAmt').blur(); }
+  $('fab').onclick = open; $('qsBg').onclick = close;
+  $('qKind').onclick = e => { const b = e.target.closest('button'); if(b){ kind = b.dataset.k; paint(); } };
+  $('qWho').onclick = e => { const b = e.target.closest('button'); if(b){ who = b.dataset.p; try{ localStorage.setItem('kc_who', who); }catch(e){} paint(); } };
+  $('qSave').onclick = () => {
+    const a = Math.round(parseFloat($('qAmt').value));
+    if(!(a>0)){ $('qAmt').focus(); return; }
+    const exp = {id:uid(), ts:Date.now(), amt:a, cur:'JPY', cat:catFor(), who: who ? NAMES[who] : '', note:$('qNote').value.trim()};
+    act({action:'addExpense', exp});
+    $('qAmt').value=''; $('qNote').value='';
+    close();
+    const tt = $('toast'); tt.textContent = 'Saved ¥' + a.toLocaleString() + ' ✓ ' + (S.pin ? 'Syncing to family' : 'Enter PIN in Bookings to share'); tt.classList.add('on'); setTimeout(()=>tt.classList.remove('on'), 2600);
+  };
+})();
+
 function renderAll(){ renderPlan(); renderWx(); renderPack(); renderSpend(); renderEat(); }
 renderCount(); renderAll(); renderBook(); pull().then(seedExpenses, seedExpenses); loadWx();
 setInterval(renderCount, 60000);
 window.addEventListener('online', () => { flush(); pull(); });
-const BUILD = '2026-12-12d';
+const BUILD = '2026-12-12e';
 async function checkUpdate(){
   try{
     const t = await (await fetch(location.pathname + '?v=' + Date.now(), {cache:'no-store'})).text();
