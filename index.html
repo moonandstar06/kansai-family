@@ -720,7 +720,7 @@ const BUDGET = [
  {g:'Sights & experiences', lines:[
   {id:'cruise', n:'Dec 12 · NIGHTSTREAM night cruise', planY:18500, paidY:18500},
   {id:'sky', n:'Dec 12 · Umeda Sky observatory', planY:8500},
-  {id:'castle', n:'Dec 13 · Osaka Castle + Abeno Harukas 300', planY:11500},
+  {id:'castle', n:'Dec 13 · Osaka Castle · skipped (rest day for Isaiah)', planY:0},
   {id:'arashi', n:'Dec 15 · Tenryū-ji, Ōkōchi Sansō, Monkey Park, foot bath', planY:11000},
   {id:'kitano', n:'Dec 16 · Kitano foreign houses', planY:5000},
   {id:'nara', n:'Dec 17 · Tōdai-ji + deer crackers', planY:5000}]},
@@ -735,10 +735,10 @@ const BUDGET = [
   {id:'f122', n:'Dinner · Umeda Sky Christmas market', planY:12500},
   {id:'f123', n:'Snacks & drinks · Ghibli café break, late konbini', planY:4000}]},
  {g:'Food · Dec 13 Sun', lines:[
-  {id:'f130', n:'Breakfast · konbini / bakery', planY:3500},
-  {id:'f131', n:'Lunch · Kushikatsu Daruma, Shinsekai', planY:10000},
+  {id:'f130', n:'Breakfast · Shiawase no Pancake + taxis', planY:9500},
+  {id:'f131', n:'Lunch · light late lunch, Shinsaibashi', planY:7500},
   {id:'f132', n:'Dinner · Kaniyoshi crab course ~¥9,000 pp + drinks', planY:50000},
-  {id:'f133', n:'Snacks & drinks · Tennoji Christmas market', planY:4000}]},
+  {id:'f133', n:'Snacks & drinks · café break, konbini', planY:4000}]},
  {g:'Food · Dec 14 Mon', lines:[
   {id:'f140', n:'Breakfast · konbini before USJ', planY:3500},
   {id:'f141', n:'Lunch · Kinopio\'s Cafe ~¥3,000 pp', planY:15000},
@@ -846,6 +846,30 @@ function applyLocal(op){
   if(op.action==='setRate') S.rate = op.rate;
 }
 function act(op){ applyLocal(op); save(); renderAll(); push(op); }
+
+
+/* ========= EXPENSES LOGGED FROM RECEIPTS (added once per phone, then synced) ========= */
+const SEED_EXP = [
+ {id:'r1211a', ts:Date.parse('2026-12-11T09:00:00+09:00'), amt:8050,  cur:'JPY', cat:'f110', who:'Mommy Chari', note:'7-Eleven · $50.06 on card'},
+ {id:'r1211b', ts:Date.parse('2026-12-11T15:00:00+09:00'), amt:3900,  cur:'JPY', cat:'f113', who:'Mommy Chari', note:'7-Eleven · $24.20 on card'},
+ {id:'r1211c', ts:Date.parse('2026-12-11T15:30:00+09:00'), amt:3990,  cur:'JPY', cat:'f113', who:'Mommy Chari', note:'Starbucks · $24.79 on card'},
+ {id:'r1211d', ts:Date.parse('2026-12-11T16:00:00+09:00'), amt:4590,  cur:'JPY', cat:'shChari', who:'Mommy Chari', note:'Daikoku Drug · $28.50 on card'},
+ {id:'r1211e', ts:Date.parse('2026-12-11T17:00:00+09:00'), amt:6870,  cur:'JPY', cat:'misc', who:'Mommy Chari', note:'Fushimi Sakagura (Rakuten Pay) · $42.68 · what was this?'},
+ {id:'r1211f', ts:Date.parse('2026-12-11T21:00:00+09:00'), amt:20620, cur:'JPY', cat:'misc', who:'Mommy Chari', note:'Restaurant via Square · $128.17 · Yakiniku M?'},
+ {id:'r1211g', ts:Date.parse('2026-12-11T22:00:00+09:00'), amt:10730, cur:'JPY', cat:'misc', who:'Mommy Chari', note:'"Card Payment" · $66.70 · what was this?'},
+ {id:'r1212a', ts:Date.parse('2026-12-12T09:30:00+09:00'), amt:4360,  cur:'JPY', cat:'f120', who:'Mommy Chari', note:'Komeda\'s Coffee · morning set'},
+ {id:'r1212b', ts:Date.parse('2026-12-12T12:00:00+09:00'), amt:22000, cur:'JPY', cat:'shIsaiah', who:'Mommy Chari', note:'Nintendo Osaka · tote, tee, Mario Kart sweatshirt, Pikmin ×2, sticker, choco eggs · split by person later'},
+ {id:'r1212c', ts:Date.parse('2026-12-12T14:00:00+09:00'), amt:45892, cur:'JPY', cat:'shHeaven', who:'Mommy Chari', note:'Umeda Loft · tax refund ~¥4,170 at KIX (keep items sealed) · split by person later'}
+];
+function seedExpenses(){
+  let done = []; try{ done = JSON.parse(localStorage.getItem('kc_seeded')||'[]'); }catch(e){}
+  SEED_EXP.forEach(x => {
+    if(done.includes(x.id)) return;
+    if(!S.expenses.some(y=>y.id===x.id)) act({action:'addExpense', exp:x});
+    done.push(x.id);
+  });
+  try{ localStorage.setItem('kc_seeded', JSON.stringify(done)); }catch(e){}
+}
 
 /* ========= HEADER ========= */
 function jstDate(){ return new Date(Date.now() + 9*3600e3).toISOString().slice(0,10); }
@@ -1076,10 +1100,10 @@ document.getElementById('nav').onclick = e => {
 };
 
 function renderAll(){ renderPlan(); renderWx(); renderPack(); renderSpend(); renderEat(); }
-renderCount(); renderAll(); renderBook(); pull(); loadWx();
+renderCount(); renderAll(); renderBook(); pull().then(seedExpenses, seedExpenses); loadWx();
 setInterval(renderCount, 60000);
 window.addEventListener('online', () => { flush(); pull(); });
-const BUILD = '2026-12-12c';
+const BUILD = '2026-12-12d';
 async function checkUpdate(){
   try{
     const t = await (await fetch(location.pathname + '?v=' + Date.now(), {cache:'no-store'})).text();
