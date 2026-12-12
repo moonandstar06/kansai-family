@@ -582,15 +582,17 @@ const DAYS = [
   ["20:45", "Late snack: konbini or ramen near the hotel. Bed by 22:30."] ],
   tips:['Shops: Takimi-koji (B1F of Umeda Sky) is a Showa-retro lane of small shops and eateries; the observatory ticket includes a ¥200 coupon there.','Save: price-check stationery at Loft, then buy basic gel pens, washi tape and stickers at Daiso or 3COINS for much less.','Luxe for less: the ¥4,000 cruise gives you skyline, castle and lights from the water, which feels like a ¥20,000 night out.']},
  {d:'2026-12-13', dow:'Sun', city:'Osaka', title:'Lighter day: pancakes + shopping + crab', go:[['🚇','Namba → Tanimachi 4-chome · Sennichimae → Tanimachi Line','~10 min · then ~10-min walk into the park'],['🚇','Castle → Ebisucho (Shinsekai)','~20 min'],['🚶','Shinsekai → Tennoji Park','~10-min walk'],['🚇','Tennoji → Namba · Midosuji Line','~6 min · Kaniyoshi is 1–2 min from Namba Exit 25']], items:[
-  ["08:45", "Sleep in. Get ready."],
-  ["09:30", "TAXI to Shiawase no Pancake (~5 min, ~¥1,000). 5 people = 2 taxis or a jumbo taxi from the front desk. Be in line by 9:45.", "Shiawase no Pancake Shinsaibashi"],
-  ["10:00", "BREAKFAST · Shiawase no Pancake Shinsaibashi (B1F, Nishi-Shinsaibashi 2-10-32). Opens 10 AM on Sundays. Pancakes take ~20 min. ~¥1,500 per person. Bring cash.", "Shiawase no Pancake Shinsaibashi"],
-  ["11:15", "TATAY SHER'S SHOES · Onitsuka Tiger Shinsaibashi (Shinsaibashisuji 1-4-22, 11 AM–8 PM). Backup: Onitsuka Tiger Namba, the biggest in Japan (Dotonbori 1-8-14). Bring passports for tax-free.", "Onitsuka Tiger Osaka Shinsaibashi"],
+  ["08:30", "Sleep in. Get ready."],
+  ["09:15", "Walk ~5 min to Marufuku Coffee (past Nippombashi Station). No taxi needed.", "Marufuku Coffee Sennichimae Honten"],
+  ["09:30", "BREAKFAST · Marufuku Coffee Sennichimae main store (since 1934), Sennichimae 1-9-1. Open 8 AM–11 PM daily. Famous thick hotcakes cooked on a copper griddle, plus coffee, mix juice, pudding. ~¥1,000–1,500 per person.", "Marufuku Coffee Sennichimae Honten"],
+  ["10:50", "Walk ~7 min to Dotonbori."],
+  ["11:00", "TATAY SHER'S SHOES · Onitsuka Tiger Namba, the biggest in Japan (Dotonbori 1-8-14, opens 11 AM). Bring passports for tax-free.", "Onitsuka Tiger Namba"],
+  ["11:45", "TAXI (~5 min) to Shinsaibashi."],
   ["12:00", "ARTAJ'S USED CAMERA · Camera no Naniwa + Fujii Camera (same building, Shinsaibashisuji 1-3-12 2F).", "Camera no Naniwa Shinsaibashi"],
-  ["12:45", "JEANS · Japanese denim street (Orange Street, Minami-Horie), ~8 min walk west. Studio d'Artisan (Minamihorie 1-11-9, 11 AM–8 PM) and Momotaro Jeans (Kitahorie 1-12-10) — both hem on the spot. Jeans from ~¥25,000. Cheaper option: Evisu, Shinsaibashisuji 1-6-7 (noon–9 PM).", "Studio d'Artisan Osaka"],
+  ["12:45", "JEANS · Japanese denim street (Orange Street, Minami-Horie), ~8 min walk west. Studio d'Artisan (Minamihorie 1-11-9, 11 AM–8 PM) and Momotaro Jeans (Kitahorie 1-12-10) both hem on the spot. Jeans from ~¥25,000. Cheaper option: Evisu, Shinsaibashisuji 1-6-7 (noon–9 PM).", "Studio d'Artisan Osaka"],
   ["13:45", "LIGHT LATE LUNCH near Shinsaibashi.", "Shinsaibashi Station"],
   ["14:45", "TAXI back to the hotel. Drop bags.", "MIMARU Osaka Namba Station"],
-  ["15:15", "SMALL GRANDFATHER CLOCK · Bic Camera Namba (5 min from hotel, open until 9 PM). Clock section has Seiko pendulum and chime clocks. Then REST until 7 PM.", "Bic Camera Namba"],
+  ["15:15", "SMALL GRANDFATHER CLOCK · Bic Camera Namba (5 min from hotel, open until 9 PM). Seiko pendulum and chime clocks. Then REST until 7 PM.", "Bic Camera Namba"],
   ["19:15", "Walk ~10 min to Dotonbori (or taxi)."],
   ["19:30", "DINNER · BOOKED · Kaniyoshi WEST (crab & fugu), 5 people · ref PL795856763634ab1 · 06-6213-3203.", "Kaniyoshi WEST Namba Dotonbori 2-4-5", [["Reservation", "13BXVj7IwKNh95x7QZE901GnSr0xyT3Hb"]]],
   ["21:30", "Back to the hotel. Bed by 10:30 PM. USJ starts at 6:45 AM."] ],
@@ -773,7 +775,7 @@ const BUDGET = [
   {id:'f122', n:'Dinner · Umeda Sky Christmas market', planY:12500},
   {id:'f123', n:'Snacks & drinks · Ghibli café break, late konbini', planY:4000}]},
  {g:'Food · Dec 13 Sun', lines:[
-  {id:'f130', n:'Breakfast · Shiawase no Pancake + taxis', planY:9500},
+  {id:'f130', n:'Breakfast · Marufuku Coffee hotcakes', planY:7500},
   {id:'f131', n:'Lunch · light late lunch, Shinsaibashi', planY:7500},
   {id:'f132', n:'Dinner · Kaniyoshi crab course ~¥9,000 pp + drinks', planY:50000},
   {id:'f133', n:'Snacks & drinks · café break, konbini', planY:4000}]},
@@ -1197,7 +1199,7 @@ function renderAll(){ renderPlan(); renderWx(); renderPack(); renderSpend(); ren
 renderCount(); renderAll(); renderBook(); pull().then(()=>{seedExpenses(); fixExpenses();}, ()=>{seedExpenses(); fixExpenses();}); loadWx();
 setInterval(renderCount, 60000);
 window.addEventListener('online', () => { flush(); pull(); });
-const BUILD = '2026-12-12k';
+const BUILD = '2026-12-12l';
 async function checkUpdate(){
   try{
     const t = await (await fetch(location.pathname + '?v=' + Date.now(), {cache:'no-store'})).text();
