@@ -587,10 +587,9 @@ const DAYS = [
   ["10:00", "BREAKFAST · Shiawase no Pancake Shinsaibashi (B1F, Nishi-Shinsaibashi 2-10-32). Opens 10 AM on Sundays. Pancakes take ~20 min. ~¥1,500 per person. Bring cash.", "Shiawase no Pancake Shinsaibashi"],
   ["11:15", "TATAY SHER'S SHOES · Onitsuka Tiger Shinsaibashi (Shinsaibashisuji 1-4-22, 11 AM–8 PM). Backup: Onitsuka Tiger Namba, the biggest in Japan (Dotonbori 1-8-14). Bring passports for tax-free.", "Onitsuka Tiger Osaka Shinsaibashi"],
   ["12:00", "ARTAJ'S USED CAMERA · Camera no Naniwa + Fujii Camera (same building, Shinsaibashisuji 1-3-12 2F).", "Camera no Naniwa Shinsaibashi"],
-  ["12:45", "JOURNALS · Shimojima Shinsaibashi for stationery and notebooks. Note: the biggest Hobonichi Techo choice in Osaka is at Loft Umeda and Itoya Grand Front (both Umeda).", "Shimojima Shinsaibashi"],
-  ["13:30", "LIGHT LATE LUNCH near Shinsaibashi.", "Shinsaibashi Station"],
-  ["14:30", "TAXI back to the hotel. Drop bags.", "MIMARU Osaka Namba Station"],
-  ["15:00", "SMALL GRANDFATHER CLOCK · Bic Camera Namba (5 min from hotel, open until 9 PM). Clock section has Seiko pendulum and chime clocks. Then REST until 7 PM.", "Bic Camera Namba"],
+  ["12:45", "LIGHT LATE LUNCH near Shinsaibashi.", "Shinsaibashi Station"],
+  ["13:45", "TAXI back to the hotel. Drop bags.", "MIMARU Osaka Namba Station"],
+  ["14:15", "SMALL GRANDFATHER CLOCK · Bic Camera Namba (5 min from hotel, open until 9 PM). Clock section has Seiko pendulum and chime clocks. Then REST until 7 PM.", "Bic Camera Namba"],
   ["19:15", "Walk ~10 min to Dotonbori (or taxi)."],
   ["19:30", "DINNER · BOOKED · Kaniyoshi WEST (crab & fugu), 5 people · ref PL795856763634ab1 · 06-6213-3203.", "Kaniyoshi WEST Namba Dotonbori 2-4-5", [["Reservation", "13BXVj7IwKNh95x7QZE901GnSr0xyT3Hb"]]],
   ["21:30", "Back to the hotel. Bed by 10:30 PM. USJ starts at 6:45 AM."] ],
@@ -636,7 +635,9 @@ const DAYS = [
   ["TBC", "Set from your e-ticket: leave JR Saga-Arashiyama ~45 min before departure. JR Sagano Line toward Sonobe, 2 stops to Umahori (~7 min, ~¥200). Walk ~10 min to Torokko Kameoka.", "Saga-Arashiyama Station"],
   ["TBC", "At Torokko Kameoka 20 min early. Show the E-TICKET (hop2.fun link) at the gate — the voucher doesn't work.", "Torokko Kameoka Station", [["Train voucher", "1SSt_9SFZ_EPfW7cFI5tK2naWAnUYAES2"]]],
   ["TBC", "Sagano Romantic Train down the Hozu gorge, ~25 min, to Torokko Saga."],
-  ["TBC", "Torokko Saga is next to JR Saga-Arashiyama. JR Sagano Line → Kyoto (~15 min), JR Kyoto Line Special Rapid → Osaka (~29 min), Midosuji → Namba. ~70 min, ~¥1,100."],
+  ["TBC", "Torokko Saga is next to JR Saga-Arashiyama. JR Sagano Line → Nijō (~10 min), then Tōzai subway 3 stops to Kyoto Shiyakusho-mae, exit and walk ~5 min."],
+  ["TBC", "KYUKYODO (since 1663) · Teramachi-Anekoji, Nakagyo-ku. Japanese paper, journals, washi letter sets, incense. Open 10 AM–6 PM, open daily in December. Isaiah can sit in the covered Teramachi arcade.", "Kyukyodo Kyoto Teramachi"],
+  ["TBC", "Home: walk ~10 min down Teramachi to Hankyu Kyoto-Kawaramachi. Limited express to Osaka-Umeda (~45 min), Midosuji Line → Namba. ~¥650 each."],
   ["TBC", "DINNER near the hotel: Namba Parks / Namba CITY restaurant floors (~¥1,500–2,500)."],
   ["", "Hotel: tonight starts the Dec 15–18 Trip.com booking. Ask the front desk in the morning to keep the same suite.", "", [["Hotel booking", "1Kijs2SWN5m-ORZC2Tq081KOji0T71gh4"]]] ],
   tips:['Shops: the main street from Togetsukyo to the station has matcha, yatsuhashi sweets and small craft shops. Torokko Saga station has train souvenirs.','Save: matcha powder to take home — typically ~¥1,000–2,500 for a 30–40 g tin; check the gram size before comparing prices.','Note: Shoraian was cancelled — it doesn\'t allow children under 12. Nothing was charged.']},
@@ -1180,7 +1181,7 @@ function renderAll(){ renderPlan(); renderWx(); renderPack(); renderSpend(); ren
 renderCount(); renderAll(); renderBook(); pull().then(seedExpenses, seedExpenses); loadWx();
 setInterval(renderCount, 60000);
 window.addEventListener('online', () => { flush(); pull(); });
-const BUILD = '2026-12-12g';
+const BUILD = '2026-12-12h';
 async function checkUpdate(){
   try{
     const t = await (await fetch(location.pathname + '?v=' + Date.now(), {cache:'no-store'})).text();
