@@ -587,9 +587,10 @@ const DAYS = [
   ["10:00", "BREAKFAST · Shiawase no Pancake Shinsaibashi (B1F, Nishi-Shinsaibashi 2-10-32). Opens 10 AM on Sundays. Pancakes take ~20 min. ~¥1,500 per person. Bring cash.", "Shiawase no Pancake Shinsaibashi"],
   ["11:15", "TATAY SHER'S SHOES · Onitsuka Tiger Shinsaibashi (Shinsaibashisuji 1-4-22, 11 AM–8 PM). Backup: Onitsuka Tiger Namba, the biggest in Japan (Dotonbori 1-8-14). Bring passports for tax-free.", "Onitsuka Tiger Osaka Shinsaibashi"],
   ["12:00", "ARTAJ'S USED CAMERA · Camera no Naniwa + Fujii Camera (same building, Shinsaibashisuji 1-3-12 2F).", "Camera no Naniwa Shinsaibashi"],
-  ["12:45", "LIGHT LATE LUNCH near Shinsaibashi.", "Shinsaibashi Station"],
-  ["13:45", "TAXI back to the hotel. Drop bags.", "MIMARU Osaka Namba Station"],
-  ["14:15", "SMALL GRANDFATHER CLOCK · Bic Camera Namba (5 min from hotel, open until 9 PM). Clock section has Seiko pendulum and chime clocks. Then REST until 7 PM.", "Bic Camera Namba"],
+  ["12:45", "JEANS · Japanese denim street (Orange Street, Minami-Horie), ~8 min walk west. Studio d'Artisan (Minamihorie 1-11-9, 11 AM–8 PM) and Momotaro Jeans (Kitahorie 1-12-10) — both hem on the spot. Jeans from ~¥25,000. Cheaper option: Evisu, Shinsaibashisuji 1-6-7 (noon–9 PM).", "Studio d'Artisan Osaka"],
+  ["13:45", "LIGHT LATE LUNCH near Shinsaibashi.", "Shinsaibashi Station"],
+  ["14:45", "TAXI back to the hotel. Drop bags.", "MIMARU Osaka Namba Station"],
+  ["15:15", "SMALL GRANDFATHER CLOCK · Bic Camera Namba (5 min from hotel, open until 9 PM). Clock section has Seiko pendulum and chime clocks. Then REST until 7 PM.", "Bic Camera Namba"],
   ["19:15", "Walk ~10 min to Dotonbori (or taxi)."],
   ["19:30", "DINNER · BOOKED · Kaniyoshi WEST (crab & fugu), 5 people · ref PL795856763634ab1 · 06-6213-3203.", "Kaniyoshi WEST Namba Dotonbori 2-4-5", [["Reservation", "13BXVj7IwKNh95x7QZE901GnSr0xyT3Hb"]]],
   ["21:30", "Back to the hotel. Bed by 10:30 PM. USJ starts at 6:45 AM."] ],
@@ -1181,7 +1182,7 @@ function renderAll(){ renderPlan(); renderWx(); renderPack(); renderSpend(); ren
 renderCount(); renderAll(); renderBook(); pull().then(seedExpenses, seedExpenses); loadWx();
 setInterval(renderCount, 60000);
 window.addEventListener('online', () => { flush(); pull(); });
-const BUILD = '2026-12-12h';
+const BUILD = '2026-12-12i';
 async function checkUpdate(){
   try{
     const t = await (await fetch(location.pathname + '?v=' + Date.now(), {cache:'no-store'})).text();
