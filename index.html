@@ -604,15 +604,15 @@ const DAYS = [
   ["09:15", "🏠 Minion Mayhem STANDBY (~40 min wait). Saving Express Choice B for The Flying Dinosaur.", "Despicable Me Minion Mayhem USJ"],
   ["10:00", "☔ Walk ~12 min to Hogsmeade. Grab a hot snack/Butterbeer on the way if quick."],
   ["10:15", "🏠 EXPRESS · Harry Potter and the Forbidden Journey (no time window – any time). Bags in free lockers.", "Harry Potter and the Forbidden Journey", [["Express 1", "1Y0bSpRJxbhZzkN90x9hg3rrgzeGTKAAb"], ["Express 2", "1wLzGcb9-qQIBReDdCkQ25-28C8rl2QrW"], ["Express 3", "1kcfMzZNAEJWKjIL8LOi2SVsu7PBT6G6I"], ["Express 4", "1Apt_CgBvzbQ-zLwRnhqxXFNPDGERzHmC"], ["Express 5", "1TbJsXVaKMEGCUoeIHPzpQmxht-BOWwOl"]]],
-  ["10:50", "☔ EXPRESS Choice B · The Flying Dinosaur (5 min from Hogsmeade). IF PAUSED for rain: skip it and head to Nintendo early.", "The Flying Dinosaur USJ"],
-  ["11:15", "☔ Walk ~10 min to Super Nintendo World. Grab a quick snack on the way (Discovery Restaurant). MUST be at the Warp Pipe by 11:25."],
+    ["11:00", "☔ Walk ~10 min to Super Nintendo World. Quick snack on the way (Discovery Restaurant) or in Hogsmeade. Be at the Warp Pipe by 11:25 at the latest."],
   ["11:25", "☔ Enter Super Nintendo World (window 11:30–12:30). FIRST: scan the Kinopio's Cafe QR at the cafe entrance and book 1:15 PM (choose meals for all 5).", "Super Nintendo World USJ", [["Express 1", "1Y0bSpRJxbhZzkN90x9hg3rrgzeGTKAAb"], ["Express 2", "1wLzGcb9-qQIBReDdCkQ25-28C8rl2QrW"], ["Express 3", "1kcfMzZNAEJWKjIL8LOi2SVsu7PBT6G6I"], ["Express 4", "1Apt_CgBvzbQ-zLwRnhqxXFNPDGERzHmC"], ["Express 5", "1TbJsXVaKMEGCUoeIHPzpQmxht-BOWwOl"]]],
   ["11:30", "🏠 EXPRESS · Mario Kart: Koopa's Challenge (window 11:30–12:00).", "Mario Kart Koopa's Challenge"],
   ["12:00", "☔ EXPRESS · Yoshi's Adventure (window 12:00–12:30)."],
   ["12:30", "☔ EXPRESS · Mine Cart Madness, Donkey Kong Country (window 12:30–1:00 PM). IF PAUSED: ask the crew, then 1-UP Factory shop."],
   ["13:15", "🏠 LUNCH · Kinopio's Cafe (~¥15,000 for 5).", "Kinopio's Cafe USJ"],
-  ["14:05", "☔ EXPRESS Choice A · Jurassic Park – The Ride (or JAWS), ~5 min from Nintendo. Ponchos on.", "Jurassic Park The Ride USJ"],
-  ["14:35", "☔ Walk ~10 min to Hogsmeade. 🏠 Honeydukes/Ollivanders to warm up."],
+  ["14:05", "☔ EXPRESS Choice B · The Flying Dinosaur (no time window). Bags in lockers. IF PAUSED for rain: ask the crew, otherwise skip.", "The Flying Dinosaur USJ"],
+  ["14:35", "☔ EXPRESS Choice A · Jurassic Park – The Ride, right next door. Ponchos on.", "Jurassic Park The Ride USJ"],
+  ["14:55", "☔ Walk ~5 min to Hogsmeade (next to Jurassic Park)."],
   ["15:00", "☔ EXPRESS · Flight of the Hippogriff (window 3:00–3:30 PM). IF PAUSED: ask the crew, then 🏠 Three Broomsticks.", "Flight of the Hippogriff USJ"],
   ["15:30", "☔ Walk ~15 min to Minion Park (covered shopfronts on New York/Hollywood streets)."],
   ["16:00", "🏠 EXPRESS · Villain-Con Minion Blast (window 4:00–4:30 PM). Minion snacks + photos.", "Villain-Con Minion Blast USJ"],
@@ -1200,7 +1200,7 @@ function renderAll(){ renderPlan(); renderWx(); renderPack(); renderSpend(); ren
 renderCount(); renderAll(); renderBook(); pull().then(()=>{seedExpenses(); fixExpenses();}, ()=>{seedExpenses(); fixExpenses();}); loadWx();
 setInterval(renderCount, 60000);
 window.addEventListener('online', () => { flush(); pull(); });
-const BUILD = '2026-12-14c';
+const BUILD = '2026-12-14d';
 async function checkUpdate(){
   try{
     const t = await (await fetch(location.pathname + '?v=' + Date.now(), {cache:'no-store'})).text();
