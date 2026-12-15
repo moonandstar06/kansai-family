@@ -902,13 +902,16 @@ const SEED_EXP = [
  {id:'r1212d', ts:Date.parse('2026-12-12T13:00:00+09:00'), amt:3000, cur:'JPY', cat:'f121', who:'Mommy Chari', note:'Umeda food hall lunch · cash · approx.'},
  {id:'r1215b1', ts:Date.parse('2026-12-15T15:42:00+09:00'), amt:8767, cur:'JPY', cat:'shIsaiah', who:'Isaiah', note:'Books (TSUTAYA) · 1/3 of ¥26,300'},
  {id:'r1215b2', ts:Date.parse('2026-12-15T15:42:00+09:00'), amt:8766, cur:'JPY', cat:'shHeaven', who:'Heaven', note:'Books (TSUTAYA) · 1/3 of ¥26,300'},
+ {id:'r1212c2', ts:Date.parse('2026-12-12T14:00:00+09:00'), amt:11473, cur:'JPY', cat:'shArtaj', who:'Artaj', note:'Umeda Loft · Artaj\'s ¼ of ¥45,892'},
+ {id:'r1212c3', ts:Date.parse('2026-12-12T14:00:00+09:00'), amt:11473, cur:'JPY', cat:'shChari', who:'Mommy Chari', note:'Umeda Loft · Mommy\'s ¼ of ¥45,892'},
  {id:'r1212c', ts:Date.parse('2026-12-12T14:00:00+09:00'), amt:45892, cur:'JPY', cat:'shHeaven', who:'Mommy Chari', note:'Umeda Loft · tax refund ~¥4,170 at KIX (keep items sealed) · split by person later'}
 ];
 
 const FIX_EXP = [
  {id:'r1211e', cat:'f111', note:'Ramen lunch · Fushimi Sakagura (Rakuten Pay) · $42.68'},
  {id:'r1211f', cat:'f112', note:'Day 1 dinner · restaurant via Square · $128.17'},
- {id:'mxoc3z0q38jg', cat:'shArtaj', amt:8767, who:'Artaj', note:'Books (TSUTAYA) · 1/3 of ¥26,300'}
+ {id:'mxoc3z0q38jg', cat:'shArtaj', amt:8767, who:'Artaj', note:'Books (TSUTAYA) · 1/3 of ¥26,300'},
+ {id:'r1212c', cat:'shHeaven', amt:22946, note:'Umeda Loft · Heaven\'s half of ¥45,892 · tax refund at KIX (keep items sealed)'}
 ];
 function fixExpenses(){
   let done = []; try{ done = JSON.parse(localStorage.getItem('kc_fixed')||'[]'); }catch(e){}
@@ -1202,7 +1205,7 @@ function renderAll(){ renderPlan(); renderWx(); renderPack(); renderSpend(); ren
 renderCount(); renderAll(); renderBook(); pull().then(()=>{seedExpenses(); fixExpenses();}, ()=>{seedExpenses(); fixExpenses();}); loadWx();
 setInterval(renderCount, 60000);
 window.addEventListener('online', () => { flush(); pull(); });
-const BUILD = '2026-12-15e';
+const BUILD = '2026-12-15f';
 async function checkUpdate(){
   try{
     const t = await (await fetch(location.pathname + '?v=' + Date.now(), {cache:'no-store'})).text();
