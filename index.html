@@ -632,8 +632,8 @@ const DAYS = [
   ["10:48", "🚶 WALK TO THE BOOK FOREST (~10 min, ➡️ flat). Open the Maps button. Walk north to the river and cross the stone NANIWABASHI bridge (it has lion statues!). On the other side is Nakanoshima Park — an island between two rivers. Walk left along the park to the white concrete building with a big green apple statue out front.", "Nakanoshima Childrens Book Forest"],
   ["11:00", "📚 CHILDREN'S BOOK FOREST (booked 11:00 AM, 90 min). Show the booking QR at the door. Inside, every wall from floor to ceiling is books — 3 floors! ⬆️⬇️ Stairs and little bridges go between the floors. Find a cozy corner and read. Fun rule: you can take 1 book each OUTSIDE to read on a bench by the river — just bring it back. Must leave by 12:30.", "Nakanoshima Childrens Book Forest"],
   ["12:55", "🚐 Uber straight to Umeda (skip the paper shops). Destination: 梅田 蔦屋書店 (LUCUA 1100). Uber: type the place → choose PREMIER VAN → Confirm. Check the plate number. Door opens by itself. Pay in the app.", "Umeda Tsutaya Books LUCUA 1100"],
-  ["13:10", "📖 UMEDA TSUTAYA BOOKS · LUCUA 1100 9F. Find the elevators, ⬆️ ride UP to 9F. Books, notebooks, pens, comfy chairs. Meet back at the Starbucks.", "Umeda Tsutaya Books LUCUA 1100"],
-  ["14:15", "🥪 LATE LUNCH when hungry: Starbucks inside TSUTAYA (9F), or ⬆️ one floor up to the LUCUA 10F restaurant floor (LUCUA DINING).", "LUCUA 1100"],
+  ["13:10", "📖 UMEDA TSUTAYA BOOKS · LUCUA 1100 9F. Find the elevators, ⬆️ ride UP to 9F. Books, notebooks, pens, comfy chairs. Pick a meeting spot by the elevators.", "Umeda Tsutaya Books LUCUA 1100"],
+  ["14:15", "🍱 LUNCH near TSUTAYA (pick one): ① Osaka Chikuyotei, LUCUA SOUTH — grilled unagi (eel) on rice, English menu, ~¥3,000. ② Kiji — famous Osaka okonomiyaki, ~¥1,000–1,500. ③ Fukutaro, Grand Front Osaka 7F — okonomiyaki. All a few minutes' walk.", "Osaka Chikuyotei LUCUA SOUTH"],
   ["15:00", "⬇️ Elevator down to 1F, walk outside. 🚶 Walk ~12–15 min to NAKAZAKICHO (➡️ flat, a few traffic lights). Maps button → Start.", "Nakazakicho Station Osaka"],
   ["15:15", "🌿 NAKAZAKICHO: tiny alleys west & south of Nakazakicho Station. Old wooden houses = cafés, vintage & handmade shops. Café break + rest your feet. Lost? Show: 中崎町.", "Nakazakicho Osaka"],
   ["17:10", "🚐 Uber to the lights. Destination: 大阪市中央公会堂 (Osaka City Central Public Hall). HOW TO CALL THE UBER: open Uber → type the place in “Where to?” → choose PREMIER VAN (fits all 5) → Confirm. Wait by the door. The car's photo + plate number show in the app — check it matches. The back door opens BY ITSELF, don't pull it. You pay in the app, no cash.", "Osaka City Central Public Hall"],
@@ -1199,7 +1199,7 @@ function renderAll(){ renderPlan(); renderWx(); renderPack(); renderSpend(); ren
 renderCount(); renderAll(); renderBook(); pull().then(()=>{seedExpenses(); fixExpenses();}, ()=>{seedExpenses(); fixExpenses();}); loadWx();
 setInterval(renderCount, 60000);
 window.addEventListener('online', () => { flush(); pull(); });
-const BUILD = '2026-12-15c';
+const BUILD = '2026-12-15d';
 async function checkUpdate(){
   try{
     const t = await (await fetch(location.pathname + '?v=' + Date.now(), {cache:'no-store'})).text();
