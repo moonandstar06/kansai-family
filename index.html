@@ -187,6 +187,16 @@
   .qs .today{font-size:13px;color:var(--muted);margin-top:10px;text-align:center}
   .toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 140px);transform:translateX(-50%);background:var(--navy);color:#fff;padding:10px 16px;border-radius:20px;font-size:14px;z-index:60;opacity:0;transition:opacity .2s;pointer-events:none}
   .toast.on{opacity:1}
+  .pp{border-top:1px dashed var(--line);padding:10px 0}
+  .pp summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+  .pp summary::-webkit-details-marker{display:none}
+  .pp .nm{font-weight:600;color:var(--ink)}
+  .pp .fig{font-size:14px;text-align:right}
+  .pp .bar{height:6px;border-radius:3px;background:var(--line);margin-top:6px;overflow:hidden}
+  .pp .bar i{display:block;height:100%;background:var(--gold)}
+  .pp .bar i.over{background:#c0392b}
+  .pp .it{display:flex;justify-content:space-between;font-size:13px;padding:4px 0 0 8px;color:var(--muted)}
+  .pp .tot{font-weight:700}
 </style>
 </head>
 <body class="landing">
@@ -288,6 +298,11 @@
       </div>
       <div class="progress" style="margin-top:12px"><i id="finBar" style="width:0%"></i></div>
       <div class="muted" id="finNote" style="margin-top:8px;font-size:13px"></div>
+    </div>
+    <div class="card">
+      <h3>Shopping by person</h3>
+      <div class="muted" style="font-size:13px">Each person's shopping budget, what's been bought, and what's left. Tap a name to see the items.</div>
+      <div id="perPerson"></div>
     </div>
     <div class="card">
       <h3>Budget vs actual</h3>
@@ -1114,6 +1129,23 @@ function renderSpend(){
   const inTrip = S.expenses.reduce((a,x)=>a+toPHP(x),0);
   document.getElementById('finNote').textContent = 'Spent in Japan so far: ' + peso(inTrip) + ' · Yen lines use ¥1 = ₱' + (S.rate||0.40) + ' (change the rate below).';
 
+
+  // ---- Shopping by person ----
+  const PP = [['shChari','Mommy Chari'],['shSherwin','Tatay Sher'],['shArtaj','Artaj'],['shHeaven','Heaven'],['shIsaiah','Isaiah'],['shUSJ','USJ merch (shared)'],['souv','Pasalubong (shared)']];
+  const yenOf = x => x.cur==='JPY' ? Number(x.amt) : Math.round(Number(x.amt)/(S.rate||0.40));
+  let PB=0, PS=0;
+  const ppHtml = PP.filter(([id]) => LINE[id]).map(([id,name]) => {
+    const bud = LINE[id].planY || Math.round(planOf(LINE[id])/(S.rate||0.40));
+    const items = S.expenses.filter(x => lineOf(x)===id).sort((a,b)=>a.ts-b.ts);
+    const spent = items.reduce((a,x)=>a+yenOf(x),0), left = bud - spent;
+    PB += bud; PS += spent;
+    return '<details class="pp"><summary><span class="nm">' + esc(name) + '</span><span class="fig">¥' + spent.toLocaleString() + ' <span class="muted">of ¥' + bud.toLocaleString() + '</span><br><em style="font-style:normal" class="' + (left<0?'neg':'pos') + '">' + (left<0?'Over ¥'+(-left).toLocaleString():'Left ¥'+left.toLocaleString()) + '</em></span></summary>' +
+      '<div class="bar"><i class="' + (left<0?'over':'') + '" style="width:' + Math.min(100, bud? spent/bud*100 : 0) + '%"></i></div>' +
+      (items.length ? items.map(x => '<div class="it"><span>' + new Date(x.ts).toLocaleDateString('en-PH',{month:'short',day:'numeric'}) + ' · ' + esc(x.note || 'No note') + '</span><span>¥' + yenOf(x).toLocaleString() + '</span></div>').join('') : '<div class="it">Nothing yet</div>') +
+      '</details>';
+  }).join('');
+  document.getElementById('perPerson').innerHTML = ppHtml + '<div class="pp tot" style="display:flex;justify-content:space-between"><span>Total shopping</span><span>¥' + PS.toLocaleString() + ' of ¥' + PB.toLocaleString() + ' · <em style="font-style:normal" class="' + (PB-PS<0?'neg':'pos') + '">' + (PB-PS<0?'Over ¥'+(PS-PB).toLocaleString():'Left ¥'+(PB-PS).toLocaleString()) + '</em></span></div>';
+
   const list = S.expenses.slice().sort((a,b)=>b.ts-a.ts);
   document.getElementById('expList').innerHTML = list.length ? list.map(x =>
     '<div class="exp"><div><div style="color:var(--ink)">' + esc(x.note || LINE[lineOf(x)].n.split(' · ')[0]) + '</div><div class="muted" style="font-size:12px">' + esc(LINE[lineOf(x)].n.split(' · ')[0]) + (x.who?' · '+esc(x.who):'') + ' · ' + new Date(x.ts).toLocaleDateString('en-PH',{month:'short',day:'numeric'}) + '</div></div>' +
@@ -1211,7 +1243,7 @@ function renderAll(){ renderPlan(); renderWx(); renderPack(); renderSpend(); ren
 renderCount(); renderAll(); renderBook(); pull().then(()=>{seedExpenses(); fixExpenses();}, ()=>{seedExpenses(); fixExpenses();}); loadWx();
 setInterval(renderCount, 60000);
 window.addEventListener('online', () => { flush(); pull(); });
-const BUILD = '2026-12-15h';
+const BUILD = '2026-12-15i';
 async function checkUpdate(){
   try{
     const t = await (await fetch(location.pathname + '?v=' + Date.now(), {cache:'no-store'})).text();
