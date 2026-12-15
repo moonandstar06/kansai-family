@@ -627,9 +627,9 @@ const DAYS = [
   ["09:00", "🚐 Mom: call the Uber now. Destination: 五感 北浜本館 (Gokan Kitahama Honkan). HOW TO CALL THE UBER: open Uber → type the place in “Where to?” → choose PREMIER VAN (fits all 5) → Confirm. Wait by the door. The car's photo + plate number show in the app — check it matches. The back door opens BY ITSELF, don't pull it. You pay in the app, no cash."],
   ["09:05", "⬇️ Everyone takes the ELEVATOR down to the lobby. Restroom first! Walk out the front door and wait together on the sidewalk for the van."],
   ["09:10", "🚐 Ride ~15 min. Look out the window — you'll cross rivers and see old stone bank buildings. That's Kitahama.", "Gokan Kitahama Honkan"],
-  ["09:30", "🥐 BREAKFAST · GOKAN. It's a 100-year-old bank turned into a cake shop! Downstairs (1F) = cake shop. ⬆️ Walk UP the stairs to the 2nd floor café (salon). Say “Go-nin desu” (5 people) and hold up 5 fingers. Order the “Morning French Toast” for everyone (only served until 11 AM) + drinks. Look up at the tall ceiling!", "Gokan Kitahama Honkan"],
-  ["10:30", "🧾 Pay at the register downstairs (⬇️ stairs). Want to buy cakes to take home? Do it now in the 1F shop."],
-  ["10:40", "🚶 WALK TO THE BOOK FOREST (~10 min, ➡️ flat). Open the Maps button. Walk north to the river and cross the stone NANIWABASHI bridge (it has lion statues!). On the other side is Nakanoshima Park — an island between two rivers. Walk left along the park to the white concrete building with a big green apple statue out front.", "Nakanoshima Childrens Book Forest"],
+  ["10:00", "🥐 BREAKFAST · GOKAN (opens 10 AM). It's a 100-year-old bank turned into a cake shop! Downstairs (1F) = cake shop. ⬆️ Walk UP the stairs to the 2nd floor café (salon). Say “Go-nin desu” (5 people) and hold up 5 fingers. Order the “Morning French Toast” for everyone (only served until 11 AM) + drinks. Look up at the tall ceiling!", "Gokan Kitahama Honkan"],
+  ["10:40", "🧾 Pay at the register downstairs (⬇️ stairs). Want to buy cakes to take home? Do it now in the 1F shop."],
+  ["10:48", "🚶 WALK TO THE BOOK FOREST (~10 min, ➡️ flat). Open the Maps button. Walk north to the river and cross the stone NANIWABASHI bridge (it has lion statues!). On the other side is Nakanoshima Park — an island between two rivers. Walk left along the park to the white concrete building with a big green apple statue out front.", "Nakanoshima Childrens Book Forest"],
   ["11:00", "📚 CHILDREN'S BOOK FOREST (booked 11:00 AM, 90 min). Show the booking QR at the door. Inside, every wall from floor to ceiling is books — 3 floors! ⬆️⬇️ Stairs and little bridges go between the floors. Find a cozy corner and read. Fun rule: you can take 1 book each OUTSIDE to read on a bench by the river — just bring it back. Must leave by 12:30.", "Nakanoshima Childrens Book Forest"],
   ["12:30", "🚶 WALK BACK TO KITAHAMA (~10 min, ➡️ flat). Cross back over the bridge toward the stone Stock Exchange building. MOTO Coffee is the small building with a little window right at the end of the Lion Bridge.", "MOTO COFFEE Kitahama"],
   ["12:40", "🥪 LUNCH · MOTO COFFEE. Order and pay (CASH ONLY) at the small counter on the ground floor first. Then they ask where to sit: say “ni-kai” (2nd floor) or “san-kai” (3rd floor). ⬆️ Narrow stairs up. Sit by the window — the river is right there! Sandwiches, toast, cakes, coffee, hot chocolate. ~¥1,500 each. If the line is too long: NORTHSHORE café a few doors away (riverside terrace).", "MOTO COFFEE Kitahama"],
@@ -1202,7 +1202,7 @@ function renderAll(){ renderPlan(); renderWx(); renderPack(); renderSpend(); ren
 renderCount(); renderAll(); renderBook(); pull().then(()=>{seedExpenses(); fixExpenses();}, ()=>{seedExpenses(); fixExpenses();}); loadWx();
 setInterval(renderCount, 60000);
 window.addEventListener('online', () => { flush(); pull(); });
-const BUILD = '2026-12-14m';
+const BUILD = '2026-12-15a';
 async function checkUpdate(){
   try{
     const t = await (await fetch(location.pathname + '?v=' + Date.now(), {cache:'no-store'})).text();
