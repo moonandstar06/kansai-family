@@ -184,6 +184,13 @@
   .wxrow:last-child{border-bottom:0}
 
   .fab{position:fixed;right:16px;bottom:calc(env(safe-area-inset-bottom) + 76px);z-index:40;border:0;border-radius:28px;background:var(--gold);color:#fff;font-weight:700;font-size:16px;padding:14px 18px;box-shadow:0 6px 18px rgba(22,33,58,.3);cursor:pointer}
+  .diary{margin-top:10px;background:#f6f1e6;border-radius:12px;padding:10px 12px}
+  .diary .dh{display:flex;justify-content:space-between;align-items:center;font-weight:700;color:var(--navy);font-size:14px}
+  .diary .dh button{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:5px 12px;font-size:13px;font-weight:600;cursor:pointer;color:var(--navy)}
+  .note{background:var(--card);border-radius:10px;padding:8px 10px;margin-top:8px;font-size:14px;white-space:pre-wrap;cursor:pointer}
+  .note .nm{font-size:12px;color:var(--muted);margin-bottom:3px;white-space:normal}
+  .note.priv{border:1px dashed var(--gold)}
+  .it b.pl-b{color:var(--navy)}
   .qs-bg{position:fixed;inset:0;background:rgba(15,24,48,.45);z-index:50;display:none}
   .qs-bg.on{display:block}
   .qs{position:fixed;left:0;right:0;bottom:0;z-index:51;background:var(--card);border-radius:18px 18px 0 0;padding:16px 16px calc(env(safe-area-inset-bottom) + 16px);max-height:92vh;overflow:auto;transform:translateY(105%);transition:transform .2s}
@@ -419,6 +426,19 @@
   <input id="qNote" placeholder="e.g. Kinopio's Cafe, sneakers" maxlength="60" style="width:100%">
   <button class="btn gold save" id="qSave">Save</button>
   <div class="today" id="qToday"></div>
+</div>
+<div class="qs-bg" id="nsBg"></div>
+<div class="qs" id="ns" role="dialog" aria-label="Write a note">
+  <h3 id="nsTitle">📓 Notes &amp; diary</h3>
+  <div class="lab">Who's writing</div>
+  <div class="chips" id="nsWho"></div>
+  <div class="lab">Your note</div>
+  <textarea id="nsText" rows="6" maxlength="3000" placeholder="What did you love today? Funny moments, best food, what to remember…" style="width:100%;font:inherit;font-size:16px;border:1px solid var(--line);border-radius:12px;padding:10px;background:var(--bone)"></textarea>
+  <div class="lab">Who can see it</div>
+  <div class="chips" id="nsVis"><button data-v="share">👨‍👩‍👧‍👦 Share with family</button><button data-v="priv">🔒 Private (only this phone)</button></div>
+  <div class="muted" id="nsHint" style="font-size:13px;margin-top:6px"></div>
+  <button class="btn gold save" id="nsSave">Save note</button>
+  <button class="btn" id="nsDel" style="width:100%;margin-top:8px;background:#b5473a;display:none">Delete this note</button>
 </div>
 <div class="toast" id="toast"></div>
 <nav id="nav">
@@ -863,6 +883,21 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>'
 const slug = s => s.toLowerCase().replace(/[^a-z0-9]+/g,'-').slice(0,60);
 const to12 = str => String(str).replace(/\b([01]?\d|2[0-3]):([0-5]\d)\b(?!\s?(?:AM|PM|am|pm))/g, (m,h,mm) => { h=+h; const ap = h>=12 ? 'PM' : 'AM'; const h12 = h%12 || 12; return h12 + ':' + mm + ' ' + ap; });
 const T = x => esc(to12(x));
+function boldPlace(html, q){
+  let out = html;
+  if(q){
+    const tk = String(q).split(/\s+/).filter(w => /^[A-Za-z0-9'’.\-]+$/.test(w));
+    let best = null;
+    for(let i=0;i<tk.length && !best;i++) for(let j=tk.length;j>i;j--){
+      const run = tk.slice(i,j), str = run.join(' ');
+      if(str.length < 4 || /^(kobe|osaka|kyoto|nara|japan|station)$/i.test(str)) continue;
+      const re = new RegExp('(^|[^A-Za-z])(' + run.map(w => w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('[\\s\\-]+') + ')(?![A-Za-z])', 'i');
+      if(re.test(out)){ if(!best || str.length > best.len) best = {re, len:str.length}; break; }
+    }
+    if(best) out = out.replace(best.re, (m,a,b) => a + '<b class="pl-b">' + b + '</b>');
+  }
+  return out.replace(/(<b class="pl-b">[\s\S]*?<\/b>)|([\u3040-\u30ff\u3400-\u9fff々ー・]+(?:[ 　][\u3040-\u30ff\u3400-\u9fff々ー・]+)*)/g, (m,a,b) => a ? a : '<b class="pl-b">' + b + '</b>');
+}
 const F = c => Math.round(c*9/5+32);
 const CF = (hi,lo) => Math.round(hi) + '°/' + Math.round(lo) + '°C · ' + F(hi) + '°/' + F(lo) + '°F';
 const peso = n => '₱' + Math.round(n).toLocaleString('en-PH');
@@ -917,7 +952,7 @@ function applyLocal(op){
   if(op.action==='check'){ if(op.value) S.checks[op.key]=true; else delete S.checks[op.key]; }
   if(op.action==='addExpense'){ const i = S.expenses.findIndex(x=>x.id===op.exp.id); if(i<0) S.expenses.push(op.exp); else S.expenses[i] = op.exp; }
   if(op.action==='delExpense') S.expenses = S.expenses.filter(x=>x.id!==op.id);
-  if(op.action==='addItem' && !S.items.some(x=>x.id===op.item.id)) S.items.push(op.item);
+  if(op.action==='addItem'){ const i = S.items.findIndex(x=>x.id===op.item.id); if(i<0) S.items.push(op.item); else S.items[i] = op.item; }
   if(op.action==='delItem'){ S.items = S.items.filter(x=>x.id!==op.id); delete S.checks['item:'+op.id]; }
   if(op.action==='setRate') S.rate = op.rate;
 }
@@ -1015,14 +1050,14 @@ function renderPlan(){
       '<summary><div class="date"><b>' + n + '</b><small>Dec · ' + day.dow + '</small></div>' +
       '<div><div class="dtitle">' + T(day.title) + '</div>' + (isToday?'<span class="pill">Today</span>':'') + '</div>' + (wxFor(day) ? wxChip(day) + '<span class="chev" style="margin-left:6px">›</span>' : '<span class="chev">›</span>') + '</summary>' +
       '<div class="items">' + day.items.map((it, i) => {
-        const body = T(it[1]) +
+        const body = boldPlace(T(it[1]), it[2]) +
         (it[2] ? ' <a class="map" target="_blank" rel="noopener" href="' + M(it[2]) + '">Map</a>' : '') + (it[3] ? it[3].map(l => ' <a class="map" style="background:#fbf3df;color:#8a6a2f;border-color:#e6d3a8" target="_blank" rel="noopener" href="https://drive.google.com/file/d/' + encodeURIComponent(l[1]) + '/view">🎫 ' + T(l[0]) + '</a>').join('') : '');
         const nx = day.items[i+1], passed = isToday && nx && /^\d\d:\d\d$/.test(nx[0]) && nx[0] <= nowHM;
         const cur = isToday && !passed && /^\d\d:\d\d$/.test(it[0]) && it[0] <= nowHM;
         const key = day.d + '#' + i, plain = String(it[1]).replace(/<[^>]*>/g,'');
         const op = key in itOpen ? itOpen[key] : !passed;
         return '<details class="it' + (passed ? ' past' : '') + (cur ? ' now' : '') + '" data-k="' + key + '"' + (op ? ' open' : '') + '><summary><div class="t">' + T(it[0]) + '</div><div class="pl">' + (passed ? '✓ ' : '') + esc(plain.length > 46 ? plain.slice(0,46) + '…' : plain) + '</div><span class="ich">›</span></summary><div class="pb">' + (cur ? '<span class="pill" style="margin:0 6px 4px 0">Now</span>' : '') + body + '</div></details>';
-      }).join('') +
+      }).join('') + diaryHTML(day.d) +
       (day.tips ? '<div class="ride" style="background:#f2efe2"><div class="rh" style="color:var(--olive)">Shop smart · save smart</div>' + day.tips.map(t =>
         '<div class="leg"><span class="m">💡</span><div>' + T(t) + '</div></div>').join('') + '</div>' : '') +
       (day.go ? '<div class="ride"><div class="rh">Getting around</div>' + day.go.map(g =>
@@ -1095,7 +1130,7 @@ async function unlock(){
 let packTab = 'To do';
 function packItems(who){
   const base = (PACK_BASE[who] || PACK_BASE._each).map(t => ({key:'pack:'+slug(who)+':'+slug(t), text:t}));
-  const extra = S.items.filter(i=>i.who===who).sort((a,b)=>a.ts-b.ts).map(i => ({key:'item:'+i.id, text:i.text, id:i.id}));
+  const extra = S.items.filter(i=>i.who===who && i.kind!=='note').sort((a,b)=>a.ts-b.ts).map(i => ({key:'item:'+i.id, text:i.text, id:i.id}));
   return base.concat(extra);
 }
 function renderPack(){
@@ -1270,11 +1305,67 @@ document.getElementById('nav').onclick = e => {
   };
 })();
 
+/* ========= NOTES & DIARY ========= */
+const WHO5 = [['Chari','Mommy Chari'],['Sherwin','Tatay Sher'],['Artaj','Artaj'],['Heaven','Heaven'],['Isaiah','Isaiah']];
+const whoName = w => (WHO5.find(x=>x[0]===w)||[w,w])[1];
+function diaryHTML(d){
+  if(!S.notes) S.notes = [];
+  const list = S.items.filter(n => n.kind==='note' && n.d===d).map(n => Object.assign({vis:'share'}, n))
+    .concat(S.notes.filter(n => n.d===d).map(n => Object.assign({vis:'priv'}, n)))
+    .sort((a,b) => a.ts - b.ts);
+  return '<div class="diary"><div class="dh"><span>📓 Notes &amp; diary</span><button data-nadd="' + d + '">＋ Write</button></div>' +
+    (list.length ? list.map(n => '<div class="note' + (n.vis==='priv'?' priv':'') + '" data-nid="' + esc(n.id) + '" data-nv="' + n.vis + '"><div class="nm">' + (n.vis==='priv' ? '🔒 ' : '👨‍👩‍👧‍👦 ') + '<b>' + esc(whoName(n.who)) + '</b> · ' + new Date(n.ts + 9*3600e3).toISOString().slice(11,16).replace(/^(\d\d):(\d\d)$/, (m,h,mm) => ((+h)%12||12) + ':' + mm + ((+h)>=12?' PM':' AM')) + (n.vis==='priv' ? ' · only on this phone' : '') + '</div>' + esc(n.text) + '</div>').join('')
+      : '<div class="muted" style="font-size:13px;margin-top:6px">Nothing yet. Tap ＋ Write to add a memory, a tip, or a diary entry.</div>') + '</div>';
+}
+(function(){
+  const $ = id => document.getElementById(id);
+  let cur = null, who = null, vis = 'share';
+  function paint(){
+    $('nsWho').innerHTML = WHO5.map(w => '<button data-w="' + w[0] + '" class="' + (who===w[0]?'on':'') + '">' + w[1] + '</button>').join('');
+    $('nsVis').querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.v===vis));
+    $('nsHint').textContent = vis==='priv' ? 'Private notes never leave this phone. Nobody else can see them.' : 'Everyone in the family will see this in their app.';
+  }
+  function open(d, note){
+    cur = {d, note}; who = note ? note.who : (S.me || 'Chari'); vis = note ? note.vis : 'share';
+    $('nsText').value = note ? note.text : '';
+    $('nsTitle').textContent = '📓 Dec ' + Number(d.slice(8)) + ' · ' + (note ? 'Edit note' : 'New note');
+    $('nsDel').style.display = note ? 'block' : 'none';
+    paint(); $('ns').classList.add('on'); $('nsBg').classList.add('on');
+  }
+  function close(){ $('ns').classList.remove('on'); $('nsBg').classList.remove('on'); $('nsText').blur(); }
+  function removeOld(){
+    const n = cur.note; if(!n) return;
+    if(n.vis==='priv'){ S.notes = S.notes.filter(x => x.id!==n.id); save(); }
+    else act({action:'delItem', id:n.id});
+  }
+  $('nsBg').onclick = close;
+  $('nsWho').onclick = e => { const b = e.target.closest('button'); if(b){ who = b.dataset.w; paint(); } };
+  $('nsVis').onclick = e => { const b = e.target.closest('button'); if(b){ vis = b.dataset.v; paint(); } };
+  $('nsSave').onclick = () => {
+    const text = $('nsText').value.trim(); if(!text){ $('nsText').focus(); return; }
+    const old = cur.note, n = {id: old ? old.id : uid(), kind:'note', d:cur.d, who, text, ts: old ? old.ts : Date.now()};
+    S.me = who;
+    if(old && old.vis !== vis) removeOld();
+    if(vis==='priv'){ if(!S.notes) S.notes = []; const i = S.notes.findIndex(x=>x.id===n.id); if(i<0) S.notes.push(n); else S.notes[i] = n; save(); renderPlan(); }
+    else act({action:'addItem', item:n});
+    close();
+    const tt = $('toast'); tt.textContent = vis==='priv' ? 'Saved privately on this phone 🔒' : 'Shared with the family ✓'; tt.classList.add('on'); setTimeout(()=>tt.classList.remove('on'), 2400);
+  };
+  $('nsDel').onclick = () => { if(confirm('Delete this note?')){ removeOld(); renderPlan(); close(); } };
+  $('days').addEventListener('click', e => {
+    const a = e.target.closest('[data-nadd]'); if(a){ open(a.dataset.nadd); return; }
+    const c = e.target.closest('.note'); if(!c) return;
+    const v = c.dataset.nv, id = c.dataset.nid;
+    const n = v==='priv' ? S.notes.find(x=>x.id===id) : S.items.find(x=>x.id===id);
+    if(n) open(n.d, Object.assign({vis:v}, n));
+  });
+})();
+
 function renderAll(){ renderPlan(); renderWx(); renderPack(); renderSpend(); renderEat(); }
 renderCount(); renderAll(); renderBook(); pull().then(()=>{seedExpenses(); fixExpenses();}, ()=>{seedExpenses(); fixExpenses();}); loadWx();
 setInterval(renderCount, 60000);
 window.addEventListener('online', () => { flush(); pull(); });
-const BUILD = '2026-12-16h';
+const BUILD = '2026-12-16i';
 async function checkUpdate(){
   try{
     const t = await (await fetch(location.pathname + '?v=' + Date.now(), {cache:'no-store'})).text();
