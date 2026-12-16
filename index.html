@@ -61,6 +61,13 @@
   details[open] .chev{transform:rotate(90deg)}
   .items{border-top:1px solid var(--line);padding:6px 16px 12px}
   .it{display:flex;gap:12px;padding:9px 0;border-bottom:1px dashed var(--line)}
+  .it.past{display:block;padding:6px 0;opacity:.6}
+  .it.past summary{display:flex;gap:12px;list-style:none;cursor:pointer}
+  .it.past summary::-webkit-details-marker{display:none}
+  .it.past .pl{font-size:13px;color:var(--muted)}
+  .it.past[open]{opacity:1}
+  .it.past .pb{padding:6px 0 4px 0}
+  .it.now{background:#fbf3df;margin:0 -16px;padding:9px 16px}
   .it:last-child{border-bottom:0}
   .t{min-width:48px;font-variant-numeric:tabular-nums;font-size:14px;color:var(--gold);font-weight:600;padding-top:1px}
   .it a.map{font-size:13px;white-space:nowrap;text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:4px}
@@ -674,8 +681,8 @@ const DAYS = [
   ["16:35", "🚐 Call an Uber DOWN to the sea (~10 min, ~¥1,500). Type: メリケンパーク (Meriken Park). HOW TO CALL UBER: open the app → type the place in “Where to?” → choose PREMIER VAN (fits all 5) → Confirm. Wait together by the street. Check the car's plate number in the app. The back door opens BY ITSELF — don't pull it! You pay in the app, no cash.", "Meriken Park"],
   ["16:45", "🌅 MERIKEN PARK by the harbor: find the tall RED Port Tower and the white “BE KOBE” letters — family photo! The sun sets ~4:55 PM. ➡️ Flat walk along the water.", "Meriken Park"],
   ["17:30", "🛍️ Walk ~10 min (➡️ flat) to HARBORLAND / umie mall: warm up inside, restroom, look around. At night the Ferris wheel and harbor light up!", "umie Kobe Harborland"],
-  ["18:40", "🚐 Call an Uber to dinner (~10 min, ~¥1,500). Type: 神戸牛 元吉 (Kobe Beef Genkichi) — address 中山手通1-4-23. HOW TO CALL UBER: open the app → type the place in “Where to?” → choose PREMIER VAN (fits all 5) → Confirm. Wait together by the street. Check the car's plate number in the app. The back door opens BY ITSELF — don't pull it! You pay in the app, no cash.", "Kobe Beef Genkichi Nakayamate-dori"],
-  ["19:00", "🥩 DINNER · Kobe Beef Genkichi, 5 people · 078-333-9110. (Your booking says 7:30 PM — call to move it to 7:00, or just arrive at 7:30.) Say “Kobe beef” by name — real Kobe beef comes with a bronze nose-print certificate.", "Kobe Beef Genkichi Nakayamate-dori", [["Reservation", "1zJK8vX_N8LlVDrvQ3OQCGPdsA_YBEavd"]]],
+  ["18:40", "🚐 Call an Uber to dinner (~10 min, ~¥1,500). Type: 神戸牛 源吉 (Kobe Beef Genkichi) — address 中山手通1-4-23. HOW TO CALL UBER: open the app → type the place in “Where to?” → choose PREMIER VAN (fits all 5) → Confirm. Wait together by the street. Check the car's plate number in the app. The back door opens BY ITSELF — don't pull it! You pay in the app, no cash.", "Kobe Beef Genkichi Nakayamate-dori"],
+  ["19:00", "🥩 DINNER · Kobe Beef Genkichi, 5 people · 078-333-9110. (Your booking says 7:30 PM — call to move it to 7 PM, or just arrive at 7:30 PM.) Say “Kobe beef” by name — real Kobe beef comes with a bronze nose-print certificate.", "Kobe Beef Genkichi Nakayamate-dori", [["Reservation", "1zJK8vX_N8LlVDrvQ3OQCGPdsA_YBEavd"]]],
   ["20:45", "🚶 Walk ~8 min to Kobe-Sannomiya station. Look for the HANSHIN (阪神) sign and ⬇️ go DOWN. 🎫 BUY TICKETS: Look UP at the big fare map above the ticket machines. Find 近鉄日本橋 (Kintetsu-Nippombashi). The number next to it is the price (about ¥420–470). On the screen: touch “English” → put money in → touch that price. The ticket + your change drop out at the bottom — grab both! For Isaiah: touch “Child” FIRST, then the same price (it charges half). Do this 5 times (4 adults + 1 child), one ticket for each person. Wrong price? No problem — before the exit gate, use the yellow “Fare Adjustment / 精算” machine and pay the difference. 🚪 GATE: Push your ticket into the slot at the FRONT of the gate. Walk through. Your ticket pops out at the other end — GRAB IT! You need it to get out later.", "Kobe Sannomiya Station"],
   ["20:55", "⚠️ VERY IMPORTANT: Only get on a train whose sign says 大阪難波 or 近鉄奈良 (Osaka-Namba / Kintetsu-Nara) — it says 快速急行 (Rapid Express). DON'T take a train to 大阪梅田 (Osaka-Umeda) — that's the wrong way! Ride ~45 min. Get off at 近鉄日本橋 KINTETSU-NIPPOMBASHI — it's the stop right AFTER 大阪難波 (Osaka-Namba).", "Kobe Sannomiya Station"],
   ["21:45", "🏠 BACK AT KINTETSU-NIPPOMBASHI: you arrive on the platform (B3). ⬆️ Go UP one floor to the gates (B2), put your ticket in (the gate keeps it). Then follow signs for EXIT 5 (5番出口) and take the ELEVATOR next to it ⬆️ up to the street. Walk ~6 min back to MIMARU (Maps button). 🛏️ Bed!", "MIMARU Osaka Namba Station"] ],
@@ -992,24 +999,31 @@ function renderCount(){
 
 /* ========= PLAN ========= */
 function renderPlan(){
-  const today = jstDate();
+  const today = jstDate(), nowHM = new Date(Date.now() + 9*3600e3).toISOString().slice(11,16);
+  const openDays = Array.from(document.querySelectorAll('#days details.day')).map(d => d.open);
   document.getElementById('days').innerHTML = DAYS.map(day => {
     const isToday = day.d === today;
     const n = Number(day.d.slice(8));
     return '<details class="card day' + (isToday?' today':'') + '"' + (isToday?' open':'') + '>' +
       '<summary><div class="date"><b>' + n + '</b><small>Dec · ' + day.dow + '</small></div>' +
       '<div><div class="dtitle">' + T(day.title) + '</div>' + (isToday?'<span class="pill">Today</span>':'') + '</div>' + (wxFor(day) ? wxChip(day) + '<span class="chev" style="margin-left:6px">›</span>' : '<span class="chev">›</span>') + '</summary>' +
-      '<div class="items">' + day.items.map(it =>
-        '<div class="it"><div class="t">' + T(it[0]) + '</div><div>' + T(it[1]) +
-        (it[2] ? ' <a class="map" target="_blank" rel="noopener" href="' + M(it[2]) + '">Map</a>' : '') + (it[3] ? it[3].map(l => ' <a class="map" style="background:#fbf3df;color:#8a6a2f;border-color:#e6d3a8" target="_blank" rel="noopener" href="https://drive.google.com/file/d/' + encodeURIComponent(l[1]) + '/view">🎫 ' + T(l[0]) + '</a>').join('') : '') + '</div></div>'
-      ).join('') +
+      '<div class="items">' + day.items.map((it, i) => {
+        const body = T(it[1]) +
+        (it[2] ? ' <a class="map" target="_blank" rel="noopener" href="' + M(it[2]) + '">Map</a>' : '') + (it[3] ? it[3].map(l => ' <a class="map" style="background:#fbf3df;color:#8a6a2f;border-color:#e6d3a8" target="_blank" rel="noopener" href="https://drive.google.com/file/d/' + encodeURIComponent(l[1]) + '/view">🎫 ' + T(l[0]) + '</a>').join('') : '');
+        const nx = day.items[i+1], passed = isToday && nx && /^\d\d:\d\d$/.test(nx[0]) && nx[0] <= nowHM;
+        const cur = isToday && !passed && /^\d\d:\d\d$/.test(it[0]) && it[0] <= nowHM;
+        if(passed){ const plain = String(it[1]).replace(/<[^>]*>/g,''); return '<details class="it past"><summary><div class="t">' + T(it[0]) + '</div><div class="pl">✓ ' + esc(plain.length > 46 ? plain.slice(0,46) + '…' : plain) + '</div></summary><div class="pb">' + body + '</div></details>'; }
+        return '<div class="it' + (cur ? ' now' : '') + '"><div class="t">' + T(it[0]) + '</div><div>' + (cur ? '<span class="pill" style="margin:0 6px 4px 0">Now</span>' : '') + body + '</div></div>';
+      }).join('') +
       (day.tips ? '<div class="ride" style="background:#f2efe2"><div class="rh" style="color:var(--olive)">Shop smart · save smart</div>' + day.tips.map(t =>
         '<div class="leg"><span class="m">💡</span><div>' + T(t) + '</div></div>').join('') + '</div>' : '') +
       (day.go ? '<div class="ride"><div class="rh">Getting around</div>' + day.go.map(g =>
         '<div class="leg"><span class="m">' + g[0] + '</span><div>' + T(g[1]) + '<small>' + T(g[2]) + '</small></div></div>').join('') + '</div>' : '') +
       '</div></details>';
   }).join('');
+  if(openDays.length) document.querySelectorAll('#days details.day').forEach((d, i) => { d.open = openDays[i]; });
 }
+setInterval(() => { if(!document.querySelector('#days details.it.past[open]')) renderPlan(); }, 60000);
 
 /* ========= WEATHER (Open-Meteo, no key needed) ========= */
 const CITIES = {Osaka:[34.667,135.501], Kyoto:[35.017,135.677], Kobe:[34.690,135.196], Nara:[34.685,135.843]};
@@ -1252,7 +1266,7 @@ function renderAll(){ renderPlan(); renderWx(); renderPack(); renderSpend(); ren
 renderCount(); renderAll(); renderBook(); pull().then(()=>{seedExpenses(); fixExpenses();}, ()=>{seedExpenses(); fixExpenses();}); loadWx();
 setInterval(renderCount, 60000);
 window.addEventListener('online', () => { flush(); pull(); });
-const BUILD = '2026-12-16f';
+const BUILD = '2026-12-16g';
 async function checkUpdate(){
   try{
     const t = await (await fetch(location.pathname + '?v=' + Date.now(), {cache:'no-store'})).text();
