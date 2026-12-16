@@ -61,12 +61,17 @@
   details[open] .chev{transform:rotate(90deg)}
   .items{border-top:1px solid var(--line);padding:6px 16px 12px}
   .it{display:flex;gap:12px;padding:9px 0;border-bottom:1px dashed var(--line)}
-  .it.past{display:block;padding:6px 0;opacity:.6}
-  .it.past summary{display:flex;gap:12px;list-style:none;cursor:pointer}
-  .it.past summary::-webkit-details-marker{display:none}
-  .it.past .pl{font-size:13px;color:var(--muted)}
+  details.it{display:block;padding:8px 0}
+  details.it summary{display:flex;gap:12px;align-items:baseline;list-style:none;cursor:pointer}
+  details.it summary::-webkit-details-marker{display:none}
+  details.it .pl{flex:1;font-size:13px;color:var(--muted)}
+  details.it[open] .pl{visibility:hidden;height:0;overflow:hidden}
+  details.it[open] summary{margin-bottom:-22px}
+  details.it .ich{color:var(--muted);transition:transform .2s}
+  details.it[open] .ich{transform:rotate(90deg)}
+  details.it .pb{padding:0 18px 2px 60px}
+  .it.past{opacity:.6}
   .it.past[open]{opacity:1}
-  .it.past .pb{padding:6px 0 4px 0}
   .it.now{background:#fbf3df;margin:0 -16px;padding:9px 16px}
   .it:last-child{border-bottom:0}
   .t{min-width:48px;font-variant-numeric:tabular-nums;font-size:14px;color:var(--gold);font-weight:600;padding-top:1px}
@@ -998,8 +1003,10 @@ function renderCount(){
 })();
 
 /* ========= PLAN ========= */
+const itOpen = {};
 function renderPlan(){
   const today = jstDate(), nowHM = new Date(Date.now() + 9*3600e3).toISOString().slice(11,16);
+  document.querySelectorAll('#days details.it').forEach(d => { itOpen[d.dataset.k] = d.open; });
   const openDays = Array.from(document.querySelectorAll('#days details.day')).map(d => d.open);
   document.getElementById('days').innerHTML = DAYS.map(day => {
     const isToday = day.d === today;
@@ -1012,8 +1019,9 @@ function renderPlan(){
         (it[2] ? ' <a class="map" target="_blank" rel="noopener" href="' + M(it[2]) + '">Map</a>' : '') + (it[3] ? it[3].map(l => ' <a class="map" style="background:#fbf3df;color:#8a6a2f;border-color:#e6d3a8" target="_blank" rel="noopener" href="https://drive.google.com/file/d/' + encodeURIComponent(l[1]) + '/view">🎫 ' + T(l[0]) + '</a>').join('') : '');
         const nx = day.items[i+1], passed = isToday && nx && /^\d\d:\d\d$/.test(nx[0]) && nx[0] <= nowHM;
         const cur = isToday && !passed && /^\d\d:\d\d$/.test(it[0]) && it[0] <= nowHM;
-        if(passed){ const plain = String(it[1]).replace(/<[^>]*>/g,''); return '<details class="it past"><summary><div class="t">' + T(it[0]) + '</div><div class="pl">✓ ' + esc(plain.length > 46 ? plain.slice(0,46) + '…' : plain) + '</div></summary><div class="pb">' + body + '</div></details>'; }
-        return '<div class="it' + (cur ? ' now' : '') + '"><div class="t">' + T(it[0]) + '</div><div>' + (cur ? '<span class="pill" style="margin:0 6px 4px 0">Now</span>' : '') + body + '</div></div>';
+        const key = day.d + '#' + i, plain = String(it[1]).replace(/<[^>]*>/g,'');
+        const op = key in itOpen ? itOpen[key] : !passed;
+        return '<details class="it' + (passed ? ' past' : '') + (cur ? ' now' : '') + '" data-k="' + key + '"' + (op ? ' open' : '') + '><summary><div class="t">' + T(it[0]) + '</div><div class="pl">' + (passed ? '✓ ' : '') + esc(plain.length > 46 ? plain.slice(0,46) + '…' : plain) + '</div><span class="ich">›</span></summary><div class="pb">' + (cur ? '<span class="pill" style="margin:0 6px 4px 0">Now</span>' : '') + body + '</div></details>';
       }).join('') +
       (day.tips ? '<div class="ride" style="background:#f2efe2"><div class="rh" style="color:var(--olive)">Shop smart · save smart</div>' + day.tips.map(t =>
         '<div class="leg"><span class="m">💡</span><div>' + T(t) + '</div></div>').join('') + '</div>' : '') +
@@ -1023,7 +1031,7 @@ function renderPlan(){
   }).join('');
   if(openDays.length) document.querySelectorAll('#days details.day').forEach((d, i) => { d.open = openDays[i]; });
 }
-setInterval(() => { if(!document.querySelector('#days details.it.past[open]')) renderPlan(); }, 60000);
+setInterval(renderPlan, 60000);
 
 /* ========= WEATHER (Open-Meteo, no key needed) ========= */
 const CITIES = {Osaka:[34.667,135.501], Kyoto:[35.017,135.677], Kobe:[34.690,135.196], Nara:[34.685,135.843]};
@@ -1266,7 +1274,7 @@ function renderAll(){ renderPlan(); renderWx(); renderPack(); renderSpend(); ren
 renderCount(); renderAll(); renderBook(); pull().then(()=>{seedExpenses(); fixExpenses();}, ()=>{seedExpenses(); fixExpenses();}); loadWx();
 setInterval(renderCount, 60000);
 window.addEventListener('online', () => { flush(); pull(); });
-const BUILD = '2026-12-16g';
+const BUILD = '2026-12-16h';
 async function checkUpdate(){
   try{
     const t = await (await fetch(location.pathname + '?v=' + Date.now(), {cache:'no-store'})).text();
