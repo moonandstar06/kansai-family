@@ -978,6 +978,9 @@ const SEED_EXP = [
  {id:'r1214u1', ts:Date.parse('2026-12-14T19:40:00+09:00'), amt:8450, cur:'JPY', cat:'shHeaven', who:'Heaven', note:'USJ · ½ of ¥16,900'},
  {id:'r1212c2', ts:Date.parse('2026-12-12T14:00:00+09:00'), amt:11473, cur:'JPY', cat:'shArtaj', who:'Artaj', note:'Umeda Loft · Artaj\'s ¼ of ¥45,892'},
  {id:'r1212c3', ts:Date.parse('2026-12-12T14:00:00+09:00'), amt:11473, cur:'JPY', cat:'shChari', who:'Mommy Chari', note:'Umeda Loft · Mommy\'s ¼ of ¥45,892'},
+ {id:'r1212b2', ts:Date.parse('2026-12-12T12:00:00+09:00'), amt:5500, cur:'JPY', cat:'shSherwin', who:'Tatay Sher', note:'Nintendo Osaka · gray logo tee (¥5,000 + tax)'},
+ {id:'r1212b3', ts:Date.parse('2026-12-12T12:00:00+09:00'), amt:5500, cur:'JPY', cat:'shHeaven', who:'Heaven', note:'Nintendo Osaka · Mario Kart sweatshirt (¥5,000 + tax)'},
+ {id:'r1212b4', ts:Date.parse('2026-12-12T12:00:00+09:00'), amt:1540, cur:'JPY', cat:'shChari', who:'Mommy Chari', note:'Nintendo Osaka · Toad sticker + 3 choco eggs (¥1,400 + tax)'},
  {id:'r1212c', ts:Date.parse('2026-12-12T14:00:00+09:00'), amt:45892, cur:'JPY', cat:'shHeaven', who:'Mommy Chari', note:'Umeda Loft · tax refund ~¥4,170 at KIX (keep items sealed) · split by person later'}
 ];
 
@@ -988,6 +991,7 @@ const FIX_EXP = [
  {id:'mxlak40zwvm9', cat:'shChari', amt:5035, note:'Hats · Mommy\'s ⅓ of ¥15,103'},
  {id:'mxn56ggkkuqc', cat:'shArtaj', amt:8450, who:'Artaj', note:'USJ · ½ of ¥16,900'},
  {id:'mxn6n0gurt0v', cat:'shSherwin', who:'Tatay Sher', note:'Dec 14 purchase'},
+ {id:'r1212b', cat:'shArtaj', amt:9460, who:'Artaj', note:'Nintendo Osaka · Zelda tote + 2 Pikmin (¥8,600 + tax) · of ¥22,000'},
  {id:'r1212c', cat:'shHeaven', amt:22946, note:'Umeda Loft · Heaven\'s half of ¥45,892 · tax refund at KIX (keep items sealed)'}
 ];
 function fixExpenses(){
@@ -1365,7 +1369,7 @@ function renderAll(){ renderPlan(); renderWx(); renderPack(); renderSpend(); ren
 renderCount(); renderAll(); renderBook(); pull().then(()=>{seedExpenses(); fixExpenses();}, ()=>{seedExpenses(); fixExpenses();}); loadWx();
 setInterval(renderCount, 60000);
 window.addEventListener('online', () => { flush(); pull(); });
-const BUILD = '2026-12-16i';
+const BUILD = '2026-12-17a';
 async function checkUpdate(){
   try{
     const t = await (await fetch(location.pathname + '?v=' + Date.now(), {cache:'no-store'})).text();
